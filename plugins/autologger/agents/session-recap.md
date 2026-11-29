@@ -17,7 +17,9 @@ For each session:
    (no second pass in lines format). If it returns no segments (the text says
    why), write no recap for that session and report the reason. Diarization
    can merge or swap speakers: attribute lines by content, and run `transcript_find` `suspect: true`
-   to see the turns most likely to mix two voices before quoting from them.
+   to see the turns most likely to mix two voices before quoting from them; where the content
+   doesn't settle the speaker (or a name's spelling), say so in the sentence (`show-wiki`,
+   Citations).
    Also read the audience signal: `comments_list {sessionId, groupBy: "hotspot", limit: 15}` and
    `{sessionId, replies: false, limit: 40}` (empty without YouTube comments — then skip it), and
    use it per the Audience comments section of `autologger:show-wiki`.

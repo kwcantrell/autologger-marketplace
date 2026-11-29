@@ -78,6 +78,13 @@ tool description — read it rather than guessing.
   in `relabeledCitations` — a later `find` must use the stored label.
 - Every specific claim gets one, checked against the transcript text you read — no facts from
   memory.
+- **Say what the sources don't settle, in the sentence itself.** Credit a line to the speaker its
+  transcript label (or the words around it) gives. When the label and the content or the comments
+  disagree — viewers credit a quip to the host, but the transcript keeps it in the guest's turn —
+  don't pick one: "a 'Yeah. It's great' follows; viewers credit Tom, the transcript keeps it in
+  Kevin's turn". Write a name heard but not confirmed with its caveat ("Katie Fang, as
+  transcribed"), and state only what was said, not who it must have been ("a Cuban federal judge
+  was the last tested", not the name you inferred).
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 

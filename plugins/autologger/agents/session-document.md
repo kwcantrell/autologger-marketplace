@@ -85,7 +85,9 @@ Work files (drafts, helper scripts): only in your own work folder, `<notes>/w-<y
 sessionId>/` unless the brief names another — never at the notes folder's top level, which other
 agents share. Notes files go where step 6 says.
 
-Accuracy: nothing from memory; names only as in the transcript; attribute by content.
+Accuracy: nothing from memory; names only as in the transcript; attribute by content, and say
+in the sentence when the transcript doesn't settle who said something or how a name is spelled
+(`autologger:show-wiki`, Citations).
 
 Return only, per session: topics, events, recap revision and citation count, hotspots used (of
 those listed), notes path, or why it was skipped; plus any tool problem in one line.

@@ -190,6 +190,12 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    page opens with its cross-episode synthesis.
 6. Overreach: reread each synthesis statement against its citations — a thread is not a cause,
    repeated jokes are not an arc, and a name said a few seconds later settles who was meant.
+   Check attributions too: for each quote credited to a person ("X says …") in the recaps'
+   Best moments and on person pages, open the range (`transcript_text {ranges, ends: true}`) and
+   compare the speaker label. Where label, content and comments disagree, or a name's spelling is
+   unconfirmed, the sentence must say so (`show-wiki`, Citations) — fix confident guesses either
+   way (one run credited a line to the host, another to the guest; the transcript settled
+   neither).
 7. Generic voices: per session, `transcript_find {patterns: [<crew names from the roster>],
    context: 2}` — where a name is said next to a "Producer 2"/"Speaker N" line, read it and rename
    that voice's stretch if the transcript settles who it is.
