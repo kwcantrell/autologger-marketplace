@@ -88,14 +88,19 @@ room reacted. Every specific claim cites its range.>
 - <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
 
 ## Also in this episode
-- [00:12:36](@756-817) <one line per moment the stories don't cover: smaller stories, guests'
-  side remarks, every ad read and plug, clips played — so nothing clip-worthy is missing>
+- [00:12:36](@756-817) <one full sentence per moment the stories don't cover, in running order,
+  naming who and what: smaller stories, side remarks, clips played — nothing clip-worthy missing>
+
+## Sponsors and plugs
+- [00:10:39](@639-715) <who reads which ad (codes, URLs), and what is plugged>
 
 ← [[previous recap]] · [[next recap]] →
 ```
 
 - **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
-  editor would look for. The stories carry the telling; the index is short.
+  editor would look for. The stories carry the telling; "Also" stays in running order, one
+  sentence per moment (each is a search result read on its own, so not a bare fragment), and
+  merges small beats of one stretch into one line rather than growing past ~40 lines.
 - **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
   not "they discuss X".
 - **Sentences are moments.** One citation per sentence, at its end; the sentence names who and

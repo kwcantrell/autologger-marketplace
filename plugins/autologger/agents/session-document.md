@@ -51,9 +51,9 @@ Per session, in order:
    `wiki_upsert {kind: "session", sessionId, title, aliases}`:
    - follow **Recap layout** in `autologger:show-wiki`: context line, opening paragraph, 4–8 told
      stories with the real quotes, `## Best moments`, `## Running bits and callbacks`, then
-     `## Also in this episode` — one clock-labelled line for every other story, letter, headline,
-     ad read and plug, so nothing clip-worthy is missing (your topics are the checklist); no full
-     rundown;
+     `## Also in this episode` — one clock-labelled sentence for every other story, letter or
+     headline, in running order — and `## Sponsors and plugs`, so nothing clip-worthy is missing
+     (your topics are the checklist); no full rundown;
    - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
      viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
