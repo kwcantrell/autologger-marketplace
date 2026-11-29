@@ -68,9 +68,12 @@ Per session, in order:
    - full names at the start of each block; absolute dates; uncertainty stated in the sentence;
    - bottom nav `← [[prev]] · [[next]] →`;
    - drafted in a local file? Don't paste it into the call: `wiki_createUpload {showId}`, run its
-     `curl` command with FILE replaced by your file (`@recap.md`), then `wiki_upsert` with
-     `bodyUploadId` instead of `bodyMd`;
-   - fix every `badCitations` entry with `wiki_patch`.
+     `curl` command with FILE replaced by your file (`curl -sfT recap.md <uploadUrl>`), then
+     `wiki_upsert` with `bodyUploadId` instead of `bodyMd`;
+   - one recap per session: if the session already has one (`wiki_upsert` answers `conflict`
+     naming it), update that page instead of creating another;
+   - fix every `badCitations` and `brokenCitations` entry with `wiki_patch` (a citation takes
+     single brackets: `[00:00:11](@…)`, never `[[00:00:11]](@…)`).
 6. **Notes** → `<notes>/<sessionId>.md`: cited bullets (long form
    `[EP HH:MM:SS](/sessions/<id>?t=<start>&to=<end>)`, each range tight to the item) about
    recurring people, bits (one bullet per story/letter/headline), running jokes, plugs, the names
