@@ -67,10 +67,9 @@ Per session, in order:
      `relabeledCitations`), so don't spend a second save fixing label_mismatch;
    - full names at the start of each block; absolute dates; uncertainty stated in the sentence;
    - bottom nav `← [[prev]] · [[next]] →`;
-   - drafted in a local file? Don't paste it into the call: `wiki_createUpload {showId}`, PUT the
-     file to `uploadUrl` with exactly `headers` (`curl -sf -X PUT -H "Content-Type: text/markdown"
-     --data-binary @recap.md "<uploadUrl>"`), then `wiki_upsert` with `bodyUploadId` instead of
-     `bodyMd`;
+   - drafted in a local file? Don't paste it into the call: `wiki_createUpload {showId}`, run its
+     `curl` command with FILE replaced by your file (`@recap.md`), then `wiki_upsert` with
+     `bodyUploadId` instead of `bodyMd`;
    - fix every `badCitations` entry with `wiki_patch`.
 6. **Notes** → `<notes>/<sessionId>.md`: cited bullets (long form
    `[EP HH:MM:SS](/sessions/<id>?t=<start>&to=<end>)`, each range tight to the item) about

@@ -33,8 +33,8 @@ Errors are usually **systematic**: fix patterns, not single words.
    **Merged voices:** diarization sometimes puts two people under one label (two hosts, a
    producer and phone callers). Relabel only the stretches the text settles (a name said, a reply
    to a question, "I" statements only one of them can make) — many stretches in one call with
-   `transcript_renameSpeaker {ranges: [{fromSec, toSec, to, from?}, …]}` — and leave the rest
-   generic. Never assign long stretches by guess, and say in the notes which attribution is
+   `transcript_renameSpeaker {ranges: [{fromSec, toSec, to, from?}, …]}` (add `dryRun: true`
+   first to see every line it would relabel) — and leave the rest generic. Never assign long stretches by guess, and say in the notes which attribution is
    uncertain. Afterwards, `transcript_find {speakers: ["Speaker 1", …]}` lists every line still
    under a generic label.
    A line holding two voices: `transcript_splitSegment` with `atText` (the phrase where the second
@@ -47,9 +47,12 @@ Errors are usually **systematic**: fix patterns, not single words.
    fix split most of these automatically; for older ones with many mixed lines,
    `media_retranscribe` is cheaper than splitting by hand (it replaces manual edits — do it first).
 3. **List the error patterns** before editing, each with an example and a count
-   (`transcript_find` with `countOnly: true` gives per-pattern counts in one call). Typical:
+   (`transcript_find` with `countOnly: true` gives per-pattern counts in one call; with `showId` or
+   `teamId` instead of `sessionId` it counts every session at once, and with `speakers` per
+   speaker). Typical:
    - names and brands misheard as common words or as **other key terms** ("Rotten Tom Segura",
-     D'Angelo → "Deion Sanders"): search the key terms themselves to spot bleed;
+     D'Angelo → "Deion Sanders"): search the key terms themselves to spot bleed — the transcribe
+     job's result (`jobs_list`) also names key terms glued to other words ("LeeAnnemi");
    - smart formatting: spoken numbers turned into clock times ("four fifty" lb → "04:50",
      regex `\m[0-9]{2}:[0-9]{2}\M`), sponsor URLs glued together;
    - technical talk: "dr" → "doctor", "dsdt", "x2" for "x squared", "onex", "ms" for meters.
@@ -63,8 +66,10 @@ Errors are usually **systematic**: fix patterns, not single words.
    Don't pass `compact: false` — the full before/after of every line can be tens of KB on a long
    session. Add rules that will recur to the show with `shows_update`
    (`transcriptRules`, the full ordered list). Guest-specific fixes stay on the session.
-6. **Fix one-off lines** with one `transcript_updateSegments` call (`{ segmentId, text }`,
-   returns `{ updated, ids }`). segmentId is a segment's `@seconds` start from your
+6. **Fix one-off lines** with one `transcript_updateSegments` call (returns `{ updated, ids }`).
+   For a word or name inside a line send `{ segmentId, find, replace }` (exact, once in that
+   segment); `{ segmentId, text }` replaces the **whole** segment, so send all of it — dropping
+   most of a segment's words is refused unless you add `force: true`. segmentId is a segment's `@seconds` start from your
    `transcript_text` read (`"@183.4"`; the edit tools take it with `sessionId`) or an id from
    `transcript_find` (`idsOnly`). Prefer the refs over `transcript_text` `ids: true`, which
    multiplies the output.
