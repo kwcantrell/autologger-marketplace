@@ -29,8 +29,8 @@ For each session:
    - `## Guest` — background as told, linked `[[Guest]]` if that page exists;
    - `## Rundown` — one `###` per segment in order (follow topics, merge tiny ones), heading with a
      citation for the whole range, 2–5 sentences with names, numbers and stories, citing moments;
-   - `## Best moments` — 5–10 cited quotes or moments, including the hotspots the transcript
-     confirms (the sentence says viewers flagged it);
+   - `## Best moments` — 5–10 cited quotes or moments, including the strongest hotspots the
+     transcript confirms (the sentence says viewers flagged it);
    - `## Running bits` — cited appearances of the show's recurring bits (omit if none);
    - `## People and things mentioned` — `[[links]]` only to pages that exist, others plain text;
    - `## Sponsors` — cited ad reads, if any;

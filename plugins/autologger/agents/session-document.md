@@ -45,8 +45,8 @@ Per session, in order:
 3. **Topics** (`topics_replace`): 10–25 per hour, specific titles, a one-line summary naming the
    people and bits involved (summaries are matched against entity names).
 4. **Events** (`events_createMany`) with the conventions' buttons, ~25–60 per hour; names in the
-   message. Confirmed hotspots get an event too (Funny moment, Quote… as fits) whose message says
-   viewers flagged it.
+   message. The hotspots you flag in the recap get an event too (Funny moment, Quote… as fits)
+   whose message says viewers flagged it.
 5. **Recap**: read the existing one first (`wiki_get {showId, title}`) and keep its aliases; then
    `wiki_upsert {kind: "session", sessionId, title, aliases}`:
    - a context line (`**Show:** … · **Episode:** … · **Host:** …`), then an opening paragraph that
@@ -55,8 +55,8 @@ Per session, in order:
      names, numbers and places — then `## Best moments` (as many quotable lines as the episode
      has, usually 8–15), `## Running bits`, `## People and things mentioned`, `## Plugs` /
      `## Sponsors` when present; depth matters as much as structure;
-   - every confirmed hotspot appears (usually in Best moments), its sentence saying viewers
-     flagged it, cited to the transcript range per `show-wiki` Audience comments;
+   - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
+     viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
    - **one claim per list item or sentence, each with its own range citation**
      `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` to every allowed page the claim is about, in

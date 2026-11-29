@@ -19,12 +19,14 @@ to `autologger-ask:ask` (needs the `autologger-ask` plugin) instead.
    — optionally with `query`. Moments come with `startSec`/`endSec` ranges and a description; add
    `mergeGapSec` for clip ranges. When the tools aren't there, the show has no wiki or the entity
    has no page, go to step 1.
-0b. **Asked what viewers liked, what's clip-worthy, or the best moments?** Sessions imported from
-   YouTube may have comments: `comments_list {sessionId or showId, groupBy: "hotspot"}` ranks the
-   moments viewers' timestamps point at, and `comments_list {showId, query}` finds a phrase
-   viewers repeat. Treat both as leads and confirm each in the transcript (step 2) per the
-   Audience comments section of the `show-wiki` skill. No comments? This skill doesn't fetch
-   them — say that `media_importComments` can, and go on with step 1.
+0b. **Asked what viewers liked, what's clip-worthy, or the best moments?** Start here instead of
+   step 0, even when the question names a person. Sessions imported from YouTube may have
+   comments: `comments_list {sessionId or showId, groupBy: "hotspot"}` ranks the moments viewers'
+   timestamps point at, and `comments_list {showId, query}` finds a phrase viewers repeat. Treat
+   both as leads: follow the Audience comments section of the `show-wiki` skill (its
+   transcript window, merging, what isn't praise), checking hotspots in score order until you
+   have as many confirmed moments as asked. No comments? This skill doesn't fetch them — say
+   that `media_importComments` can, and go on with step 1.
 1. Start with `search` — full-text over events, transcript lines, topics, wiki pages and sessions
    the user can access (add `kinds: ["comment"]` to include YouTube comments, which it leaves
    out by default). Try 2–3 phrasings (names, key nouns, synonyms); narrow with `showId`,
@@ -43,7 +45,8 @@ to `autologger-ask:ask` (needs the `autologger-ask` plugin) instead.
 ## Answer
 
 Group results by session: session title, date, then each moment as `HH:MM:SS — what happens` with
-a short quote from the transcript (say when a moment came from viewers' comments). Say plainly when something was not found, and what you searched for.
+a short quote from the transcript (say when a moment came from viewers' comments). For a ranked
+"top N" across a show, list the moments in rank order instead, each with its session title. Say plainly when something was not found, and what you searched for.
 
 If an AutoLogger tool was missing, failed, or cost far too many calls or tokens along the way — or
 something was left for later — file it with the `report-issue` skill when the task is done and

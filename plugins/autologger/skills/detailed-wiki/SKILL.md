@@ -48,12 +48,16 @@ From the notes, decide:
 - **new pages** only for people, topics and bits that come up in **two or more** sessions; fix their
   exact titles and kinds now (e.g. "Tom's weight" topic, "Joe Rogan" person, "Be funny!" bit);
 - **running bits, checked against the audience** (when the show's sessions have YouTube
-  comments): for each candidate bit and for names viewers use in the notes, `comments_list
-  {showId, query: "<name or phrase>", replies: false}` — mentions in many sessions' comments back
-  a bit page and show what viewers call it (alias candidates); a phrase viewers repeat across
-  sessions that no notes mention is a bit to look for in those transcripts. Comments are
-  evidence for what recurs, never a citation: the pages cite transcript ranges (`show-wiki`
-  Audience comments);
+  comments). For each candidate bit, `comments_list {showId, query: "<name or phrase>", replies:
+  false}` with every spelling (`show-wiki` Audience comments): count the **sessions** it comes
+  up in, not the comments. Five or more sessions (or a third of a short show) back a bit page;
+  the names viewers use for it are alias candidates. Then look for bits no notes mention: read the
+  show's most-liked top-level comments (`comments_list {showId, replies: false, limit: 200}`) for
+  segment names, catchphrases and nicknames that keep coming up, and check each with `search`
+  (`kinds: ["transcript", "topic"]`) before it becomes a candidate. Ignore generic words ("cool
+  guy" as plain praise), sign-offs one commenter repeats, and timestamp-list comments. A sponsor
+  is a bit only when the show itself jokes about the read, not when only viewers do. Comments
+  are evidence for what recurs, never a citation: pages cite transcript ranges;
 - which of them belong in the **team wiki** (they also appear in other shows of the team, or a
   team page exists): update those there (`wiki_upsert {teamId}`), add this show's items under a
   heading for the show, and promote show pages that span shows with `wiki_move {pageId, teamId}`.
