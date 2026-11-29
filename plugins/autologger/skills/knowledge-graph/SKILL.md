@@ -42,8 +42,9 @@ titles, never recreate them in a show. Skip sessions whose `transcriptStatus` is
 `wiki_list {include: "summary"}` (existing recap titles and their aliases), `categories_list`.
 YouTube comments sharpen the graph (audience-flagged moments, what viewers call each bit): check
 with `comments_list {showId, limit: 1}`; when sessions imported from YouTube have none, offer
-`media_importComments {sessionIds}` first (needs the team's YouTube sign-in; ~20 s per video,
-one at a time per team; wait with `jobs_list kinds ["youtube_comments"]`).
+`media_importComments {sessionIds}` first (~20 s per video, one at a time for a team with a
+YouTube sign-in; `maxComments: 500` is enough for a whole show; wait with `jobs_list kinds
+["youtube_comments"]`).
 
 Tell the user the plan and the cost before starting: about **120k agent tokens per hour of
 audio** for stage 2 (cleanup + topics + events + recap from one read) plus ~250k per shared-pages

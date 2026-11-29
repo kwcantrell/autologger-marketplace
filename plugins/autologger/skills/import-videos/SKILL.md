@@ -102,8 +102,8 @@ same way.
 - **YouTube comments** (for finding clips and running bits later): `comments: true` on
   `media_importYoutube` / `media_importPlaylist` fetches each video's top comments after its
   download; for sessions already imported, `media_importComments {sessionIds}`. Offer it when
-  the user wants clips, a knowledge graph or a detailed wiki next. It needs the same YouTube
-  sign-in, takes ~20 s per video, one video at a time per team.
+  the user wants clips, a knowledge graph or a detailed wiki next. It uses the same YouTube
+  sign-in and takes ~20 s per video (one at a time for a team with a sign-in).
 - **Video that already has captions or a transcript:** import with `transcribe: false`, then
   `transcript_import` (`format` `"srt"`, `"vtt"` or `"json"`, `mode: "replace"`). With
   `audioSegmentId` (from `media_list`) times are relative to that recording, as in a subtitle file

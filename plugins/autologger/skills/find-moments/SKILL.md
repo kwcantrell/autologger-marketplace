@@ -46,7 +46,8 @@ to `autologger-ask:ask` (needs the `autologger-ask` plugin) instead.
 
 Group results by session: session title, date, then each moment as `HH:MM:SS — what happens` with
 a short quote from the transcript (say when a moment came from viewers' comments). For a ranked
-"top N" across a show, list the moments in rank order instead, each with its session title. Say plainly when something was not found, and what you searched for.
+"top N" across a show, list the moments in rank order instead, each with its session title and
+date (show-wide `comments_list` results carry `episode` and `episodeDate`). Say plainly when something was not found, and what you searched for.
 
 If an AutoLogger tool was missing, failed, or cost far too many calls or tokens along the way — or
 something was left for later — file it with the `report-issue` skill when the task is done and
