@@ -52,7 +52,7 @@ Per session, in order:
    - follow **Recap layout** in `autologger:show-wiki`: context line, opening paragraph, 4–8 told
      stories with the real quotes, `## Best moments`, `## Running bits and callbacks`, then
      `## Also in this episode` — one clock-labelled sentence for every other story, letter or
-     headline, in running order — and `## Sponsors and plugs`, so nothing clip-worthy is missing
+     headline, each opening with a short bold label, in running order — and `## Sponsors and plugs`, so nothing clip-worthy is missing
      (your topics are the checklist); no full rundown;
    - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
      viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;

@@ -58,6 +58,8 @@ pages), use the `detailed-wiki` skill instead.
 7. Fix citations as each save reports them (see Citations), and links too: every `wiki_upsert` /
    `wiki_patch` result lists `unresolvedLinks` — `[[links]]` in that page with no matching page
    yet. Create those pages or fix the titles as you go, or leave a link dim on purpose and say so.
+   The result also lists the page's own `tagWarnings` and `unheardLinks` when it has some (links
+   that tag a citation they are not about; see `wiki_lint`): fix them with `wiki_patch` now.
    Run `wiki_lint` for the show only after a larger batch of edits, for what single saves don't
    show: pages nothing links to (`orphans`) and older broken links or citations.
 
@@ -88,8 +90,9 @@ room reacted. Every specific claim cites its range.>
 - <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
 
 ## Also in this episode
-- [00:12:36](@756-817) <one full sentence per moment the stories don't cover, in running order,
-  naming who and what: smaller stories, side remarks, clips played — nothing clip-worthy missing>
+- [00:12:36](@756-817) **<Two to four word label.>** <one full sentence per moment the stories
+  don't cover, in running order, naming who and what: smaller stories, side remarks, clips
+  played — nothing clip-worthy missing>
 
 ## Sponsors and plugs
 - [00:10:39](@639-715) <who reads which ad (codes, URLs), and what is plugged>
@@ -97,18 +100,42 @@ room reacted. Every specific claim cites its range.>
 ← [[previous recap]] · [[next recap]] →
 ```
 
+- **The opening paragraph carries no citation** (or only one for a specific moment it quotes).
+  Never cite the whole episode: such a citation is a "moment" an hour long that names every
+  subject, so it turns up for every search and as each linked page's first moment.
 - **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
   editor would look for. The stories carry the telling; "Also" stays in running order, one
   sentence per moment (each is a search result read on its own, so not a bare fragment), and
   merges small beats of one stretch into one line rather than growing past ~40 lines.
+- **Make the index scannable.** Each "Also in this episode" line opens with a short bold label
+  for the beat ("**Sober from dick.**", "**The five burglars.**") before its sentence: a reader
+  hunting a moment scans the labels, not sixty sentences. (In a blind test readers found
+  moments faster in a labelled rundown than in unlabelled lines, in four recaps of six.) Vary
+  how lines open: a list where every line starts "[[Host]] says" is tiring and can't be scanned.
+- **The index is not optional.** "Also in this episode" is there even when every segment got
+  its own story: it is how a reader finds a moment by scanning, and it lists what the stories
+  left out (in a blind test readers found moments slower in the one recap that dropped it).
+- **The page is for readers only.** Notes for whoever asked for it (candidate pages, what the
+  tool could not tell, "the recaps list no sponsor read", "the diarizer mixed both hosts") go in
+  your report, never in the page. Say an uncertainty in a reader's words: "the transcript does
+  not say who reads it".
+- **A solo episode still has stories.** A monologue is told the same way: titled sections for
+  its main arguments or riffs, with the lines as said, then the labelled index. Don't flatten it
+  into one long list of "he says".
+- **Write times as citations, never as numbers in prose** ("comes back to it at 5577" means
+  nothing to a reader): cite the moment, and let its label show the clock.
 - **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
   not "they discuss X".
-- **Sentences are moments.** One citation per sentence, at its end; the sentence names who and
+- **Sentences are moments.** One citation per sentence, at its end (two citations in one
+  sentence both get the whole sentence as their text; a `;` starts a new claim, which then
+  needs its own subject); the sentence names who and
   what (full name at its first mention in a section, then the first name or an alias the page
   has — aliases tag too). Link the people a story is about in the sentences about them, not only
   in its first line, so person searches find every moment.
 - **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
-  can scan times; story headings may carry the story's whole range.
+  can scan times; story headings may carry the story's whole range. On a page citing several
+  episodes the episode goes first (`[Ep 28, 1:12:27](…)`, `[YBT 28 · 1:12:27](…)`): a save
+  corrects a label's clock to the cited start either way.
 - **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
   reappear in its story only as the quote.
 - An episode with a fixed format (letters, headlines, games) may name sections after its
@@ -137,8 +164,10 @@ every pair, found clips as well or better, and search found as many moments.)
 - **Hub opening** (before the episode guide): 3–6 sentences for a newcomer — what the show is,
   who hosts, what an episode feels like, the bits and people fans love, and a quoted line or two
   that captures it, cited. State only what the episodes show: "each episode opens with…" needs
-  every episode checked. The episode guide table and the sponsor and schedule sections stay
-  reference-style.
+  every episode checked. Then **Highlights by episode**: for each episode, two to four of its
+  best moments as full sentences with clock-labelled citations (the story a fan would retell,
+  the guest's best line), so the hub is worth reading and not only a table. The episode guide
+  table and the sponsor and schedule sections stay reference-style.
 
 Index lines are search results read on their own: a full sentence each, naming who and what, one
 moment per line (never several citations strung on one line with `;`), with the clock time

@@ -100,6 +100,8 @@ speaker renames and splits, and lines you left alone because you weren't sure. E
 change log and can be undone from the session's **Agents** tab; a bulk call (a speaker rename,
 a `transcript_replace`, a batch of `transcript_updateSegments`) is one group there — "Undo all", or
 `changes_revertGroup` with its `groupId` from `changes_list` (also on the show's **Changes** page).
+To see where a replace changed a word, and how, `changes_list {sessionId, text: "<word>"}` lists
+those edits with the text before and after.
 
 If an AutoLogger tool was missing, failed, or cost far too many calls or tokens along the way — or
 something was left for later — file it with the `report-issue` skill when the task is done and

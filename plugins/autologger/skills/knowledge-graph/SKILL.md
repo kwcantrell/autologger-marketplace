@@ -9,9 +9,13 @@ argument-hint: "<show or team name or id>"
 The wiki *is* the graph: pages are entities, `[[links]]` relations, aliases alternate names, and
 every citation a **moment** — a session range described by the sentence that cites it and tagged
 with the page plus the pages linked in its **claim**: the text from the last `.`, `!`, `?` or `;`
-up to the citation (in a list item with at most 3 citations, the whole item). A link tags only the
-citations after it in its clause, so in a sentence that walks through several episodes give each
-part its own citation and separate the parts with `;` or full stops. `moments_search` and `graph_entity` serve it
+up to the citation (in a list item with at most 3 citations, the whole item; in a paragraph with
+one citation, everything up to the end of that citation's sentence — a link in a later sentence
+does not tag it). A link tags only the citations after it in its clause, so in a sentence that
+walks through several episodes give each part its own citation and separate the parts with `;`
+or full stops. A list item is one story: put a comparison across episodes ("in Ep 12 … and again
+in Ep 14 …") in a paragraph, or give each episode its own item — a short item citing two
+episodes tags both with every link and comes back as a `story_spread` warning. `moments_search` and `graph_entity` serve it
 live; `graph_export` and `/api/shows/<id>/export/*.jsonl|.jsonld` download it. Reference:
 `/docs/agents/knowledge-graph` on the user's server.
 
@@ -125,7 +129,8 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   story and How it works, a topic's story so far, a person's profile through their stories, the
   hub's newcomer opening), then Best of / Key moments / Best lines, then the complete,
   clock-labelled index (Every appearance / Every mention / Appearances). Team pages group the
-  story and the index **by show** where it differs between shows. The hub keeps format,
+  story and the index **by show** where it differs between shows. The hub has highlights by
+  episode after its opening, and keeps format,
   schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
   episode guide **once** (a table with summaries, segments and one citation per row);
 - every cited sentence has its **own tight citation** (the stretch where it is said, usually
@@ -138,13 +143,17 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   segment-wide. One call per session: `{ranges: [{fromSec, toSec}, …], contextSec: 15, ends: true,
   format: "compact"}` (up to 20 ranges; `ends` prints where each segment ends, for the `to`).
 - saves report `unresolvedLinks` as of that moment: sibling pages other writers are still saving
-  show up there. `wiki_lint` at the end is the check that counts.
+  show up there. They also return the page's own `tagWarnings` and `unheardLinks` (counts and
+  the first 5): fix those right after the save instead of linting the whole wiki per page.
+  `wiki_lint` at the end is the check that counts. To change only a page's aliases,
+  `wiki_patch {pageId, aliases}` (no body needed).
 
 ## 4. Verify
 
 1. `wiki_lint {showId}` per show and `wiki_lint {teamId}` → fix unresolved links, bad citations,
    orphans (a team page linked only from show pages is not an orphan) and `strayBrackets` (a
-   nested or broken `[[link]]`). Review every `tagWarnings` block: a short list item whose
+   nested or broken `[[link]]`) and `proseSeconds` (raw seconds written in prose: cite the
+   moment instead). Review every `tagWarnings` block: a short list item whose
    citations are separate stories (`story_spread`) gets one item per story — but an item stating
    one recurring fact with a quote from each episode ("credits the network in all three
    episodes") is fine as it is; a table row whose link columns come before its citation
@@ -155,17 +164,17 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    call). Both lists carry the block's raw `markdown` to copy into a `wiki_patch` find. An item
    checked and right as it is stays as it is; list those in your report. `untaggableNames` lists titles and aliases too short to tag topics and events (under 3
    characters, except capitals like "AI").
-2. `graph_entity` for every shared page (team pages with `{teamId}`, so `sessions` lists every
-   show's): `momentCount` > 0; `sessions` match the notes; `related`
-   sensible. 0 moments means no cited sentence links that page — fix the pages that mention it.
-   Then count each entity's topic and event tags (`moments_search {entities: [X], kinds: ["topic",
-   "event"], countOnly: true}`, with `{teamId}` for team pages) against the total (the same
-   without `entities`): one that tags a large share of them (a crew page on every event, the hub on everything) has a generic
-   alias — remove it with `wiki_upsert`.
-3. Audience coverage (with comments): the show's top hotspots (`comments_list {showId, groupBy:
-   "hotspot", limit: 10}`) should each have a moment — `moments_search {showId, sessionId,
-   fromSec, toSec}` around the hotspot lists what the graph has there; a missing one goes into
-   that session's recap.
+2. `graph_entities {showId}` per show and `graph_entities {teamId}` (every person, bit and topic
+   in one call; pass `entities` for a chosen list): `moments` > 0 and the `sessions` match the
+   notes. 0 moments means no cited sentence links that page — fix the pages that mention it.
+   Compare each entity's `topics` + `events` with the total (`moments_search {kinds: ["topic",
+   "event"], countOnly: true}`): one that tags a large share of them (a crew page on every
+   event, the hub on everything) has a generic alias — remove it with `wiki_patch {pageId,
+   aliases}`. Open `graph_entity` only for an entity that looks wrong (`related`, first moments).
+3. Audience coverage (with comments): `comments_list {showId, groupBy: "hotspot", covered: true,
+   limit: 10}` lists the show's top hotspots with the wiki citations that overlap each
+   (`citations`, `coveredBy`); one with `citations: 0` goes into that session's recap, after a
+   look at the transcript there.
 4. `moments_search` spot checks: one entity, two entities, a theme query (for team entities
    also `{teamId}`: moments from more than one show); open three results'
    `startSec` with `transcript_text` to confirm the range. Fix pages, not queries.
