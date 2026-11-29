@@ -49,8 +49,8 @@ From the notes, decide:
   exact titles and kinds now (e.g. "Tom's weight" topic, "Joe Rogan" person, "Be funny!" bit);
 - **running bits, checked against the audience** (when the show's sessions have YouTube
   comments). For each candidate bit, `comments_list {showId, query: "<name or phrase>", replies:
-  false}` with every spelling (`show-wiki` Audience comments): count the **sessions** it comes
-  up in, not the comments. Five or more sessions (or a third of a short show) back a bit page;
+  false, groupBy: "session"}` with every spelling (`show-wiki` Audience comments; `OR` joins
+  spellings in one query): count the **sessions** it comes up in (`total`), not the comments. Five or more sessions (or a third of a short show) back a bit page;
   the names viewers use for it are alias candidates. Then look for bits no notes mention: read the
   show's most-liked top-level comments (`comments_list {showId, replies: false, limit: 200}`) for
   segment names, catchphrases and nicknames that keep coming up, and check each with `search`
