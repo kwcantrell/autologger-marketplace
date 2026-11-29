@@ -34,7 +34,7 @@ access the first time; run `/mcp` to sign in) and adds skills that use it.
 | Skill | What it does |
 |---|---|
 | **Bring sessions in** | |
-| `/autologger:import-videos` | Imports a YouTube video or playlist into a show: one session per video, downloaded and transcribed, then optionally annotated. |
+| `/autologger:import-videos` | Imports a YouTube video or playlist into a show: one session per video, downloaded and transcribed (optionally with its YouTube comments), then optionally annotated. |
 | `/autologger:transcript-cleanup` | Fixes systematic transcription errors (jargon, numbers, spoken math), names speakers and notes what changed. |
 | **Annotate a session** | |
 | `/autologger:session-topics` | Chapters a session from its transcript (`topics_replace`). |
@@ -45,7 +45,7 @@ access the first time; run `/mcp` to sign in) and adds skills that use it.
 | `/autologger:detailed-wiki` | Builds a detailed, cited wiki for a whole show: an in-depth recap per session (written in parallel by the `session-recap` agent), then host, guest, bit, topic and hub pages from those recaps. |
 | `/autologger:knowledge-graph` | The full pipeline that makes a show searchable as a knowledge graph: show-wide conventions first, one read per session (cleanup, topics, events and a recap written as findable moments, by the `session-document` agent), shared entity pages, then a check with `graph_entity` and `moments_search`. Needs AutoLogger with the knowledge-graph tools. |
 | **Look things up (read-only)** | |
-| `/autologger:find-moments` | Quick lookup across sessions, answered in chat with timecodes; nothing saved. For answers worth keeping, use `autologger-ask`. |
+| `/autologger:find-moments` | Quick lookup across sessions, answered in chat with timecodes; nothing saved. Also finds the moments viewers flagged in YouTube comments. For answers worth keeping, use `autologger-ask`. |
 | `/autologger:session-brief` | Editor / producer / social brief for one session, in chat. |
 | **When something gets in the way** | |
 | `/autologger:report-issue` | Files a GitHub issue for a missing or misbehaving MCP tool, wrong skill guidance, or deferred work. |

@@ -99,6 +99,11 @@ same way.
 - **Audio only, no transcript:** `transcribe: false` on `media_importYoutube`,
   `media_importPlaylist` or `media_completeUpload` (helper: `--no-transcribe`): the audio is
   stored and its waveform drawn, nothing is transcribed (later: `media_retranscribe` per session).
+- **YouTube comments** (for finding clips and running bits later): `comments: true` on
+  `media_importYoutube` / `media_importPlaylist` fetches each video's top comments after its
+  download; for sessions already imported, `media_importComments {sessionIds}`. Offer it when
+  the user wants clips, a knowledge graph or a detailed wiki next. It needs the same YouTube
+  sign-in, takes ~20 s per video, one video at a time per team.
 - **Video that already has captions or a transcript:** import with `transcribe: false`, then
   `transcript_import` (`format` `"srt"`, `"vtt"` or `"json"`, `mode: "replace"`). With
   `audioSegmentId` (from `media_list`) times are relative to that recording, as in a subtitle file

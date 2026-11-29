@@ -40,6 +40,10 @@ team; `wiki_list {teamId, include: "summary"}` lists the team wiki already there
 titles, never recreate them in a show. Skip sessions whose `transcriptStatus` isn't `done`
 (transcribe them first, or leave them out) and say which. Note total audio hours and what exists:
 `wiki_list {include: "summary"}` (existing recap titles and their aliases), `categories_list`.
+YouTube comments sharpen the graph (audience-flagged moments, what viewers call each bit): check
+with `comments_list {showId, limit: 1}`; when sessions imported from YouTube have none, offer
+`media_importComments {sessionIds}` first (needs the team's YouTube sign-in; ~20 s per video,
+one at a time per team; wait with `jobs_list kinds ["youtube_comments"]`).
 
 Tell the user the plan and the cost before starting: about **120k agent tokens per hour of
 audio** for stage 2 (cleanup + topics + events + recap from one read) plus ~250k per shared-pages
@@ -61,7 +65,8 @@ Read one representative transcript (compact, `stampEverySec: 0`) and write
   what they handle) so each session agent can rename their stretches instead of leaving
   "Producer 2".
 - **Canonical names** of recurring segments/bits, people and running jokes, each with the
-  misspellings heard — these become shared page titles and aliases in stage 3; fix them now, and
+  misspellings heard (and, with comments, the names viewers use for them: `comments_list
+  {showId, query}` per candidate) — these become shared page titles and aliases in stage 3; fix them now, and
   mark each **team** (heard in other shows of the team, or already a team page) or **show**.
   When the team has several shows, skim one transcript of each other show (or `search {query,
   kinds: ["transcript"]}` per name across the team) before deciding.
@@ -141,22 +146,25 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    Then count each entity's topic and event tags (`graph_export {section: "moments"}`): one that
    tags a large share of them (a crew page on every event, the hub on everything) has a generic
    alias — remove it with `wiki_upsert`.
-3. `moments_search` spot checks: one entity, two entities, a theme query (for team entities
+3. Audience coverage (with comments): the show's top hotspots (`comments_list {showId, groupBy:
+   "hotspot", limit: 10}`) should each have a moment — `moments_search {showId, query}` with words
+   from the hotspot's transcript; a missing one goes into that session's recap.
+4. `moments_search` spot checks: one entity, two entities, a theme query (for team entities
    also `{teamId}`: moments from more than one show); open three results'
    `startSec` with `transcript_text` to confirm the range. Fix pages, not queries.
-4. Wide citations: in `graph_export {section: "moments"}`, citations on shared pages longer than
+5. Wide citations: in `graph_export {section: "moments"}`, citations on shared pages longer than
    ~3 minutes are segment-wide, not moments — split them into per-item citations. Also check
    that shared-page moments link other entities (their `entities` list more than the page
    itself), that no page repeats the same items in two sections or another page's items (each
    quote in **one** section: the full item under By episode or a theme, the synthesis only
    linking it), that every row of the hub's episode guide has a citation, and that every shared
    page opens with its cross-episode synthesis.
-5. Overreach: reread each synthesis statement against its citations — a thread is not a cause,
+6. Overreach: reread each synthesis statement against its citations — a thread is not a cause,
    repeated jokes are not an arc, and a name said a few seconds later settles who was meant.
-6. Generic voices: per session, `transcript_find {patterns: [<crew names from the roster>],
+7. Generic voices: per session, `transcript_find {patterns: [<crew names from the roster>],
    context: 2}` — where a name is said next to a "Producer 2"/"Speaker N" line, read it and rename
    that voice's stretch if the transcript settles who it is.
-7. Leftover misheard names: `search {showId, kinds: ["transcript"]}` per misspelling in the
+8. Leftover misheard names: `search {showId, kinds: ["transcript"]}` per misspelling in the
    conventions file.
 
 ## Report

@@ -47,6 +47,13 @@ From the notes, decide:
 - updates to existing pages: the host(s), recurring people, guests, bits, topics, the hub;
 - **new pages** only for people, topics and bits that come up in **two or more** sessions; fix their
   exact titles and kinds now (e.g. "Tom's weight" topic, "Joe Rogan" person, "Be funny!" bit);
+- **running bits, checked against the audience** (when the show's sessions have YouTube
+  comments): for each candidate bit and for names viewers use in the notes, `comments_list
+  {showId, query: "<name or phrase>", replies: false}` — mentions in many sessions' comments back
+  a bit page and show what viewers call it (alias candidates); a phrase viewers repeat across
+  sessions that no notes mention is a bit to look for in those transcripts. Comments are
+  evidence for what recurs, never a citation: the pages cite transcript ranges (`show-wiki`
+  Audience comments);
 - which of them belong in the **team wiki** (they also appear in other shows of the team, or a
   team page exists): update those there (`wiki_upsert {teamId}`), add this show's items under a
   heading for the show, and promote show pages that span shows with `wiki_move {pageId, teamId}`.

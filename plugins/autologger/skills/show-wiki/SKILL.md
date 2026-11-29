@@ -81,6 +81,28 @@ tool description — read it rather than guessing.
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 
+## Audience comments
+
+The rules for using a session's YouTube comments (`find-moments`, `detailed-wiki`,
+`knowledge-graph` and their agents point here). Sessions imported from YouTube can have them
+(`media_importComments`); `comments_list` returns `[]` / no hotspots when they don't — then skip
+this. Tool details (filters, how hotspots are scored) are in the `comments_list` description.
+
+- **Comments are leads, not sources.** `comments_list {sessionId, groupBy: "hotspot"}` ranks the
+  moments viewers' timestamps point at; `{sessionId, replies: false, limit: 40}` gives the top
+  comments. Open `transcript_text` around each hotspot (`startSec - 30` to `endSec + 90`) and
+  write only what the transcript says — a comment's timestamp can be off by a minute, its
+  paraphrase wrong, or its claim untrue.
+- **Cite the transcript range**, never a comment. Say in the sentence that viewers singled the
+  moment out ("— the moment viewers flagged most in the comments"), so it stays findable as an
+  audience favourite.
+- A hotspot is attention, not praise: skip ones whose comments complain ("tapped out at 16:57")
+  unless the complaint is the point, and anything the transcript doesn't confirm.
+- Names and phrases viewers use for a recurring bit ("the Mountain Dew ads") are evidence that it
+  recurs and candidate aliases when specific; they never replace the show's own name for it.
+- Commenters are not named (only the uploader's own comments carry a name). Don't quote comments
+  as facts about people.
+
 ## Formatting and links
 
 - Tables render (GFM). Inside a table cell, escape the pipe of an aliased link: `[[Title\|label]]`.
