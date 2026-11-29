@@ -31,7 +31,8 @@ For each session:
    guest is, only as said; what's covered; the tone), 4–8 told stories with the real quotes,
    `## Best moments` (including the strongest hotspots the transcript confirms — the sentence
    says viewers flagged it), `## Running bits and callbacks`, `## Also in this episode` (one
-   clock-labelled sentence per other moment, in running order; the topics are the checklist),
+   clock-labelled sentence per other moment, each opening with a short bold label, in running
+   order; the topics are the checklist),
    `## Sponsors and plugs`, and the bottom nav. `[[links]]` only to pages that exist, others plain text.
    Citations: follow the Citations section of the `autologger:show-wiki` skill (load it once), with
    the start time as label: `[HH:MM:SS](@<startSec>-<endSec>)`. Every specific claim gets one.

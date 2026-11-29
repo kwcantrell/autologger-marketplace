@@ -90,8 +90,9 @@ room reacted. Every specific claim cites its range.>
 - <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
 
 ## Also in this episode
-- [00:12:36](@756-817) <one full sentence per moment the stories don't cover, in running order,
-  naming who and what: smaller stories, side remarks, clips played — nothing clip-worthy missing>
+- [00:12:36](@756-817) **<Two to four word label.>** <one full sentence per moment the stories
+  don't cover, in running order, naming who and what: smaller stories, side remarks, clips
+  played — nothing clip-worthy missing>
 
 ## Sponsors and plugs
 - [00:10:39](@639-715) <who reads which ad (codes, URLs), and what is plugged>
@@ -106,6 +107,16 @@ room reacted. Every specific claim cites its range.>
   editor would look for. The stories carry the telling; "Also" stays in running order, one
   sentence per moment (each is a search result read on its own, so not a bare fragment), and
   merges small beats of one stretch into one line rather than growing past ~40 lines.
+- **Make the index scannable.** Each "Also in this episode" line opens with a short bold label
+  for the beat ("**Sober from dick.**", "**The five burglars.**") before its sentence: a reader
+  hunting a moment scans the labels, not sixty sentences. (In a blind test readers found
+  moments faster in a labelled rundown than in unlabelled lines, in four recaps of six.) Vary
+  how lines open: a list where every line starts "[[Host]] says" is tiring and can't be scanned.
+- **A solo episode still has stories.** A monologue is told the same way: titled sections for
+  its main arguments or riffs, with the lines as said, then the labelled index. Don't flatten it
+  into one long list of "he says".
+- **Write times as citations, never as numbers in prose** ("comes back to it at 5577" means
+  nothing to a reader): cite the moment, and let its label show the clock.
 - **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
   not "they discuss X".
 - **Sentences are moments.** One citation per sentence, at its end (two citations in one
@@ -146,8 +157,10 @@ every pair, found clips as well or better, and search found as many moments.)
 - **Hub opening** (before the episode guide): 3–6 sentences for a newcomer — what the show is,
   who hosts, what an episode feels like, the bits and people fans love, and a quoted line or two
   that captures it, cited. State only what the episodes show: "each episode opens with…" needs
-  every episode checked. The episode guide table and the sponsor and schedule sections stay
-  reference-style.
+  every episode checked. Then **Highlights by episode**: for each episode, two to four of its
+  best moments as full sentences with clock-labelled citations (the story a fan would retell,
+  the guest's best line), so the hub is worth reading and not only a table. The episode guide
+  table and the sponsor and schedule sections stay reference-style.
 
 Index lines are search results read on their own: a full sentence each, naming who and what, one
 moment per line (never several citations strung on one line with `;`), with the clock time

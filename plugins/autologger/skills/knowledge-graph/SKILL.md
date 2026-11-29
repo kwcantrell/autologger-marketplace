@@ -129,7 +129,8 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   story and How it works, a topic's story so far, a person's profile through their stories, the
   hub's newcomer opening), then Best of / Key moments / Best lines, then the complete,
   clock-labelled index (Every appearance / Every mention / Appearances). Team pages group the
-  story and the index **by show** where it differs between shows. The hub keeps format,
+  story and the index **by show** where it differs between shows. The hub has highlights by
+  episode after its opening, and keeps format,
   schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
   episode guide **once** (a table with summaries, segments and one citation per row);
 - every cited sentence has its **own tight citation** (the stretch where it is said, usually
@@ -151,7 +152,8 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 
 1. `wiki_lint {showId}` per show and `wiki_lint {teamId}` → fix unresolved links, bad citations,
    orphans (a team page linked only from show pages is not an orphan) and `strayBrackets` (a
-   nested or broken `[[link]]`). Review every `tagWarnings` block: a short list item whose
+   nested or broken `[[link]]`) and `proseSeconds` (raw seconds written in prose: cite the
+   moment instead). Review every `tagWarnings` block: a short list item whose
    citations are separate stories (`story_spread`) gets one item per story — but an item stating
    one recurring fact with a quote from each episode ("credits the network in all three
    episodes") is fine as it is; a table row whose link columns come before its citation
