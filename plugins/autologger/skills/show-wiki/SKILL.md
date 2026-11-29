@@ -114,6 +114,40 @@ room reacted. Every specific claim cites its range.>
 - An episode with a fixed format (letters, headlines, games) may name sections after its
   segments; the same rules apply.
 
+## Shared page layout
+
+Bit, topic and person pages and the hub's opening follow the same idea as recaps: tell it for a
+fan, with the real lines, then a complete, clock-labelled index for finding clips. (Blind tests on
+bits, topics, people and hub openings preferred this to synthesis bullets plus by-episode lists in
+every pair, found clips as well or better, and search found as many moments.)
+
+- **Bit** (a segment, running joke, catchphrase): one or two sentences on what it is; for a
+  format bit a short **How it works** (rules, ratings, how it ends); the **story** of the bit in
+  2–4 short paragraphs (first time with the line, how it escalated, its best instances quoted,
+  what viewers call it); **Best of** (3–8 lines as said); **Every appearance** — one sentence per
+  instance, clock label first, grouped by episode, or by theme where that's how fans hunt them
+  ("every Leroy name").
+- **Topic** (a story or theme across episodes): what it is and why it keeps coming up; **the story
+  so far** in order, in the words used, with who said it (headed sections when it is long); **Key
+  moments**; **Every mention** — one sentence per moment, clock label first.
+- **Person**: who they are on the show(s), as said on air; a **profile through their best
+  stories** grouped by theme (family, career, on-air habits), quoting them; **Best lines**;
+  **Appearances** — one sentence per appearance with its clock label, ad reads and plugs grouped
+  in their own line or section rather than left as a catch-all.
+- **Hub opening** (before the episode guide): 3–6 sentences for a newcomer — what the show is,
+  who hosts, what an episode feels like, the bits and people fans love, and a quoted line or two
+  that captures it, cited. State only what the episodes show: "each episode opens with…" needs
+  every episode checked. The episode guide table and the sponsor and schedule sections stay
+  reference-style.
+
+Index lines are search results read on their own: a full sentence each, naming who and what, one
+moment per line (never several citations strung on one line with `;`), with the clock time
+visible in the label (`[00:23:05](@<sessionId>:1385-1404)`, or `[Ep 28 · 00:23:05]` on pages
+spanning episodes) — a bare `[Ep 28]` hides the time. A moment told in the story appears once in
+the index as one line. Say what the transcript doesn't settle in a few words ("the transcript
+gives this to an unlabelled voice"), not as an argument about speaker labels; flag an odd quote
+copied as transcribed ("as transcribed"). No dates or sequences the sources don't give.
+
 ## Citations
 
 The rules every AutoLogger wiki writer follows (`detailed-wiki` and its `session-recap` agent

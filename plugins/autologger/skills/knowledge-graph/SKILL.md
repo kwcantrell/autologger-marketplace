@@ -103,8 +103,8 @@ Where each page goes:
 - **team wiki** (`wiki_upsert {teamId}`) — people, bits and topics marked team in the
   conventions, and any existing show page that turns out to span shows: promote it with
   `wiki_move {pageId, teamId}` (keeps id, history and every link) rather than copying it. A team
-  page groups its items **by show, then by episode**, and its synthesis says how the entity
-  differs between shows;
+  page tells its story and lists its index **by show**, and says how the entity differs between
+  shows;
 - **show wiki** (`wiki_upsert {showId}`) — everything only this show has, and the show's hub.
   Creating a show page with a team page's title fails with conflict: edit the team page instead.
 
@@ -121,26 +121,17 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 - **aliases: specific names only** — nicknames and real alternate spellings, including ones the
   transcript itself uses ("Skank Fest"). No generic words ("the show", "Producer"), no bare first
   names, no URLs or handles, no mishearings (those belong in show rules);
-- **cross-episode synthesis first** — every shared page opens with what a reader can't get from
-  any single episode, each statement cited to the episodes it rests on:
-  - segment pages: **Format** (what happens, who reads, how it ends, how it changed),
-    **Running threads** (stories, predictions and callbacks that span episodes — e.g. "Frontier
-    is next", proved right later), **Episodes without** it (listed), **Notable lines**;
-  - person pages: themes as synthesis ("Joe DeRosa says he is 48 (VAH_0005, VAH_0009, VAH_0012)"
-    — one item with several citations, not one item per mention), how the person's role
-    changes over the run, relationships to other entities;
-  - topic pages: the recurring positions and how they develop, then the items;
-  - the hub: format, schedule, sponsors and contact details said on air, how the show evolves,
-    segment debuts, dating clues, then the episode guide **once** (a table with summaries, segments and
-    one citation per row, placed right after
-    the item it supports);
-- **then the detail**: one list item per **story, letter, headline, quote or fact** with its
-  **own tight citation** (the stretch where it is said, usually under ~2 minutes; often a setup
-  and a punchline range), `[[linking]]` every other person, bit and topic page it mentions, every
-  time, and **naming its subject** ("Joe DeRosa says…", never "He…"). Each fact **once**: segment
-  pages by episode; person and topic pages by theme with a short "Appearances" list of episode
-  links. A fact said in several episodes is one item with several citations; no citation twice in
-  one item;
+- **layout: `show-wiki` Shared page layout** — the story told with the real lines first (a bit's
+  story and How it works, a topic's story so far, a person's profile through their stories, the
+  hub's newcomer opening), then Best of / Key moments / Best lines, then the complete,
+  clock-labelled index (Every appearance / Every mention / Appearances). Team pages group the
+  story and the index **by show** where it differs between shows. The hub keeps format,
+  schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
+  episode guide **once** (a table with summaries, segments and one citation per row);
+- every cited sentence has its **own tight citation** (the stretch where it is said, usually
+  under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people, bits and
+  topics it is about in that sentence, and **names its subject** ("Joe DeRosa says…", never
+  "He…"); each moment once in the story and once as an index line;
 - framing only as the transcript supports it (a crew member who chimes in is not a "co-host");
 - writers work from the recaps and notes but **open `transcript_text` around every range they
   cite** to tighten it to the item and to check names and numbers — the notes' ranges are often
@@ -184,11 +175,10 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    page's citations longer than ~3 minutes — segment-wide, not moments: split them into per-item
    citations. Also check
    that shared-page moments link other entities (their `entities` list more than the page
-   itself), that no page repeats the same items in two sections or another page's items (each
-   quote in **one** section: the full item under By episode or a theme, the synthesis only
-   linking it), that every row of the hub's episode guide has a citation, and that every shared
-   page opens with its cross-episode synthesis.
-6. Overreach: reread each synthesis statement against its citations — a thread is not a cause,
+   itself), that no page repeats another page's items or tells a moment twice (once in the
+   story, once as an index line), that every row of the hub's episode guide has a citation, and
+   that index lines are full sentences with visible clock labels, one moment each.
+6. Overreach: reread each story and opening statement against its citations — a thread is not a cause,
    repeated jokes are not an arc, and a name said a few seconds later settles who was meant.
    Check attributions too: for each quote credited to a person ("X says …") in the recaps'
    Best moments and on person pages, open the range (`transcript_text {ranges, ends: true}`) and
