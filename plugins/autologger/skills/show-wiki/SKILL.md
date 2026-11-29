@@ -58,6 +58,8 @@ pages), use the `detailed-wiki` skill instead.
 7. Fix citations as each save reports them (see Citations), and links too: every `wiki_upsert` /
    `wiki_patch` result lists `unresolvedLinks` — `[[links]]` in that page with no matching page
    yet. Create those pages or fix the titles as you go, or leave a link dim on purpose and say so.
+   The result also lists the page's own `tagWarnings` and `unheardLinks` when it has some (links
+   that tag a citation they are not about; see `wiki_lint`): fix them with `wiki_patch` now.
    Run `wiki_lint` for the show only after a larger batch of edits, for what single saves don't
    show: pages nothing links to (`orphans`) and older broken links or citations.
 
@@ -108,7 +110,9 @@ room reacted. Every specific claim cites its range.>
   has — aliases tag too). Link the people a story is about in the sentences about them, not only
   in its first line, so person searches find every moment.
 - **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
-  can scan times; story headings may carry the story's whole range.
+  can scan times; story headings may carry the story's whole range. On a page citing several
+  episodes the episode goes first (`[Ep 28, 1:12:27](…)`, `[YBT 28 · 1:12:27](…)`): a save
+  corrects a label's clock to the cited start either way.
 - **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
   reappear in its story only as the quote.
 - An episode with a fixed format (letters, headlines, games) may name sections after its
