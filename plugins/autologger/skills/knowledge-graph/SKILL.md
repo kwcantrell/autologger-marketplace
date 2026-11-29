@@ -22,10 +22,12 @@ network-wide running joke. A `[[Title]]` on any show page reaches the team page 
 unless that show has its own page of that name, so recaps link team pages exactly like show pages.
 A team page can link down to a show page (hub, recap, bit) by title too, when only one show of the
 team has a page of that name.
-Team pages can't be recaps and have no sessionId: cite with `[label](@<sessionId>:<start>-<end>)`
-(any show of the team), or name the session by show code and episode, `[label](@HH-28:<start>-<end>)`
-(the save rewrites it to the session id; a later `wiki_patch` find uses the stored id). A show page
-can also `[[link]]` another show's page when only that show uses the title. Each show's hub is
+Team pages can't be recaps and have no sessionId: cite with `[label](@<sessionId>:<start>-<end>)`,
+or name the session by show code and episode, `[label](@HH-28:<start>-<end>)` (the save rewrites it
+to the session id and lists it in `episodeRefs`; a later `wiki_patch` find uses the stored id). Any
+page, show or team, may cite sessions of **any show of the team**: a guest's show page cites their
+appearance on another show directly, as a moment, instead of a plain-text time. A show page can
+also `[[link]]` another show's page when only that show uses the title. Each show's hub is
 `kind: "hub"`. `wiki_move` promotes a show page to the team wiki (or back) keeping its
 history. `moments_search {teamId}` and `graph_entity {teamId}` search every show of the team at
 once; with `showId` they cover that show's sessions, its wiki and the team wiki.
@@ -142,25 +144,32 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 - framing only as the transcript supports it (a crew member who chimes in is not a "co-host");
 - writers work from the recaps and notes but **open `transcript_text` around every range they
   cite** to tighten it to the item and to check names and numbers — the notes' ranges are often
-  segment-wide.
+  segment-wide. One call per session: `{ranges: [{fromSec, toSec}, …], contextSec: 15, ends: true,
+  format: "compact"}` (up to 20 ranges; `ends` prints where each segment ends, for the `to`).
+- saves report `unresolvedLinks` as of that moment: sibling pages other writers are still saving
+  show up there. `wiki_lint` at the end is the check that counts.
 
 ## 4. Verify
 
 1. `wiki_lint {showId}` per show and `wiki_lint {teamId}` → fix unresolved links, bad citations,
    orphans (a team page linked only from show pages is not an orphan) and `strayBrackets` (a
    nested or broken `[[link]]`). Review every `tagWarnings` block: a short list item whose
-   citations are separate stories (`story_spread`) gets one item per story; a table row whose
-   link columns come before its citation (`row_columns`) gets the citation moved before them.
+   citations are separate stories (`story_spread`) gets one item per story — but an item stating
+   one recurring fact with a quote from each episode ("credits the network in all three
+   episodes") is fine as it is; a table row whose link columns come before its citation
+   (`row_columns`) gets the citation moved before them. `untaggableNames` lists titles and aliases
+   too short to tag topics and events (under 3 characters, except capitals like "AI").
 2. `graph_entity` for every shared page (team pages with `{teamId}`, so `sessions` lists every
    show's): `momentCount` > 0; `sessions` match the notes; `related`
    sensible. 0 moments means no cited sentence links that page — fix the pages that mention it.
    Then count each entity's topic and event tags (`moments_search {entities: [X], kinds: ["topic",
-   "event"], countOnly: true}`, with `{teamId}` for team pages): one that
-   tags a large share of them (a crew page on every event, the hub on everything) has a generic
+   "event"], countOnly: true}`, with `{teamId}` for team pages) against the total (the same
+   without `entities`): one that tags a large share of them (a crew page on every event, the hub on everything) has a generic
    alias — remove it with `wiki_upsert`.
 3. Audience coverage (with comments): the show's top hotspots (`comments_list {showId, groupBy:
-   "hotspot", limit: 10}`) should each have a moment — `moments_search {showId, query}` with words
-   from the hotspot's transcript; a missing one goes into that session's recap.
+   "hotspot", limit: 10}`) should each have a moment — `moments_search {showId, sessionId,
+   fromSec, toSec}` around the hotspot lists what the graph has there; a missing one goes into
+   that session's recap.
 4. `moments_search` spot checks: one entity, two entities, a theme query (for team entities
    also `{teamId}`: moments from more than one show); open three results'
    `startSec` with `transcript_text` to confirm the range. Fix pages, not queries.
