@@ -152,10 +152,8 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    citation tagging a person who is neither named nor speaking in the cited range (a link that
    belongs to the neighbouring citation, a summary sentence citing the opening) — move the link
    or the citation, and lint again until `counts.unheardLinks` stops dropping (40 are listed per
-   call). Both lists carry the block's raw `markdown` to copy into a `wiki_patch` find. A block
-   checked and right as it is gets ` <!-- reviewed -->` appended (hidden on the page, recorded
-   in the change log) so lint stops listing it; finish with one `wiki_lint {includeReviewed:
-   true}` and `graph_entity` session lists, since a reviewed block can still hide a mis-tag. `untaggableNames` lists titles and aliases too short to tag topics and events (under 3
+   call). Both lists carry the block's raw `markdown` to copy into a `wiki_patch` find. An item
+   checked and right as it is stays as it is; list those in your report. `untaggableNames` lists titles and aliases too short to tag topics and events (under 3
    characters, except capitals like "AI").
 2. `graph_entity` for every shared page (team pages with `{teamId}`, so `sessions` lists every
    show's): `momentCount` > 0; `sessions` match the notes; `related`
