@@ -99,13 +99,18 @@ room reacted. Every specific claim cites its range.>
 ← [[previous recap]] · [[next recap]] →
 ```
 
+- **The opening paragraph carries no citation** (or only one for a specific moment it quotes).
+  Never cite the whole episode: such a citation is a "moment" an hour long that names every
+  subject, so it turns up for every search and as each linked page's first moment.
 - **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
   editor would look for. The stories carry the telling; "Also" stays in running order, one
   sentence per moment (each is a search result read on its own, so not a bare fragment), and
   merges small beats of one stretch into one line rather than growing past ~40 lines.
 - **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
   not "they discuss X".
-- **Sentences are moments.** One citation per sentence, at its end; the sentence names who and
+- **Sentences are moments.** One citation per sentence, at its end (two citations in one
+  sentence both get the whole sentence as their text; a `;` starts a new claim, which then
+  needs its own subject); the sentence names who and
   what (full name at its first mention in a section, then the first name or an alias the page
   has — aliases tag too). Link the people a story is about in the sentences about them, not only
   in its first line, so person searches find every moment.
