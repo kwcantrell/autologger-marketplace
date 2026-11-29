@@ -102,8 +102,10 @@ this. Tool details (filters, how hotspots are scored) are in the `comments_list`
   moment out, in varied words ("— the moment viewers flagged most in the comments", "which
   viewers pointed to", "a favourite in the comments"), so it stays findable as an audience
   favourite.
-- **Attention is not praise.** Keep the viewer mention off, and judge the moment on the
-  transcript alone, when the comments are:
+- **Attention is not praise.** Keep the viewer mention off — but not the moment: judge it on the
+  transcript alone, and keep it in the recap (and log its event) if it matters without the
+  comments. Events follow the same rule: no "viewers flagged" in their message. This applies when
+  the comments are:
   - complaints ("tapped out at 16:57") or skip markers ("skip to 15:24", "starts at 3:20");
   - corrections or doubts about what someone said ("that was John Walsh, not Chris Hansen") —
     never state the correction as fact unless the transcript settles it;

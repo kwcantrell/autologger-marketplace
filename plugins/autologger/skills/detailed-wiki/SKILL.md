@@ -78,7 +78,7 @@ bodies drafted in local files go up with `wiki_createUpload` + PUT and `bodyUplo
 existing page, and on `conflict` re-read and redo rather than overwrite; check every fact against the recap or `transcript_text` before saving
 — drop what can't be confirmed rather than keep it.
 
-The hub page: what the show is, an episode guide table (`[[recap]]` + one line each), and sections
+The hub page (`kind: "hub"`, one per show): what the show is, an episode guide table (`[[recap]]` + one line each), and sections
 linking recurring people, topics, bits and question pages.
 
 ## Citations (all pages)

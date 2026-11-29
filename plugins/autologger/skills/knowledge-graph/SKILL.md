@@ -23,7 +23,10 @@ unless that show has its own page of that name, so recaps link team pages exactl
 A team page can link down to a show page (hub, recap, bit) by title too, when only one show of the
 team has a page of that name.
 Team pages can't be recaps and have no sessionId: cite with `[label](@<sessionId>:<start>-<end>)`
-(any show of the team). `wiki_move` promotes a show page to the team wiki (or back) keeping its
+(any show of the team), or name the session by show code and episode, `[label](@HH-28:<start>-<end>)`
+(the save rewrites it to the session id; a later `wiki_patch` find uses the stored id). A show page
+can also `[[link]]` another show's page when only that show uses the title. Each show's hub is
+`kind: "hub"`. `wiki_move` promotes a show page to the team wiki (or back) keeping its
 history. `moments_search {teamId}` and `graph_entity {teamId}` search every show of the team at
 once; with `showId` they cover that show's sessions, its wiki and the team wiki.
 
@@ -74,8 +77,12 @@ Read one representative transcript (compact, `stampEverySec: 0`) and write
   Aliases also tag topics, events and transcript lines that mention them, so only specific names:
   no bare first names ("Tom"), no generic words ("the show", "Producer", "the special").
 - **Show rules**: misheard show/host/site/sponsor names → `shows_update {transcriptRules}`;
-  names said every episode → `keyTerms`. Apply the rules to already-transcribed sessions with
-  `transcript_replace` without `rules`.
+  names said every episode → `keyTerms`. Match the full misheard name ("Ari Shaffer → Ari
+  Shaffir"), never a bare surname or short word: "Shaffer → Shaffir" also rewrote a guest called
+  Schaar and two unrelated words. Before saving a rule, `transcript_replace {rules, dryRun: true}`
+  on every session of the show and read the samples. Then apply the saved rules to
+  already-transcribed sessions with `transcript_replace` without `rules`. Search names across a
+  team with `search {teamId, …}`.
 - **Event buttons** (`categories_save`, keeping existing ones): for talk shows Segment, Story,
   Funny moment, Quote, Clip played, Ad read, Plug, Callback, Note.
 - **Episode order**: when titles carry the on-air number but `episode`/`episodeDate` disagree,
@@ -140,11 +147,15 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 ## 4. Verify
 
 1. `wiki_lint {showId}` per show and `wiki_lint {teamId}` → fix unresolved links, bad citations,
-   orphans (a team page linked only from show pages is not an orphan).
+   orphans (a team page linked only from show pages is not an orphan) and `strayBrackets` (a
+   nested or broken `[[link]]`). Review every `tagWarnings` block: a short list item whose
+   citations are separate stories (`story_spread`) gets one item per story; a table row whose
+   link columns come before its citation (`row_columns`) gets the citation moved before them.
 2. `graph_entity` for every shared page (team pages with `{teamId}`, so `sessions` lists every
    show's): `momentCount` > 0; `sessions` match the notes; `related`
    sensible. 0 moments means no cited sentence links that page — fix the pages that mention it.
-   Then count each entity's topic and event tags (`graph_export {section: "moments"}`): one that
+   Then count each entity's topic and event tags (`moments_search {entities: [X], kinds: ["topic",
+   "event"], countOnly: true}`, with `{teamId}` for team pages): one that
    tags a large share of them (a crew page on every event, the hub on everything) has a generic
    alias — remove it with `wiki_upsert`.
 3. Audience coverage (with comments): the show's top hotspots (`comments_list {showId, groupBy:
@@ -153,8 +164,9 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 4. `moments_search` spot checks: one entity, two entities, a theme query (for team entities
    also `{teamId}`: moments from more than one show); open three results'
    `startSec` with `transcript_text` to confirm the range. Fix pages, not queries.
-5. Wide citations: in `graph_export {section: "moments"}`, citations on shared pages longer than
-   ~3 minutes are segment-wide, not moments — split them into per-item citations. Also check
+5. Wide citations: `moments_search {showId, pages: [<shared page>], minDurationSec: 180}` lists a
+   page's citations longer than ~3 minutes — segment-wide, not moments: split them into per-item
+   citations. Also check
    that shared-page moments link other entities (their `entities` list more than the page
    itself), that no page repeats the same items in two sections or another page's items (each
    quote in **one** section: the full item under By episode or a theme, the synthesis only
