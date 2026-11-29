@@ -27,16 +27,12 @@ For each session:
 3. `wiki_upsert` {showId, kind: "session", sessionId, title, bodyMd} (returns a compact summary;
    a body drafted in a local file goes up with `wiki_createUpload` + PUT and `bodyUploadId`
    instead of `bodyMd`):
-   - opening paragraph (3–5 sentences): who the guest is (only as said), what's covered, the tone;
-   - `## Guest` — background as told, linked `[[Guest]]` if that page exists;
-   - `## Rundown` — one `###` per segment in order (follow topics, merge tiny ones), heading with a
-     citation for the whole range, 2–5 sentences with names, numbers and stories, citing moments;
-   - `## Best moments` — 5–10 cited quotes or moments, including the strongest hotspots the
-     transcript confirms (the sentence says viewers flagged it);
-   - `## Running bits` — cited appearances of the show's recurring bits (omit if none);
-   - `## People and things mentioned` — `[[links]]` only to pages that exist, others plain text;
-   - `## Sponsors` — cited ad reads, if any;
-   - bottom: `← [[previous recap]] · [[next recap]] →`.
+   follow **Recap layout** in `autologger:show-wiki`: context line, opening paragraph (who the
+   guest is, only as said; what's covered; the tone), 4–8 told stories with the real quotes,
+   `## Best moments` (including the strongest hotspots the transcript confirms — the sentence
+   says viewers flagged it), `## Running bits and callbacks`, `## Also in this episode` (one
+   clock-labelled line per other moment, ad read and plug; the topics are the checklist), and the
+   bottom nav. `[[links]]` only to pages that exist, others plain text.
    Citations: follow the Citations section of the `autologger:show-wiki` skill (load it once), with
    the start time as label: `[HH:MM:SS](@<startSec>-<endSec>)`. Every specific claim gets one.
    Before saving, check each paragraph against the transcript text you read: no facts from memory, no

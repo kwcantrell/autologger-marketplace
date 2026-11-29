@@ -35,11 +35,11 @@ pages), use the `detailed-wiki` skill instead.
    `pageId` matches by title or alias, so reuse the exact existing title.
 4. Recap page: `wiki_upsert` with `kind: "session"` and `sessionId` (returns
    `{ id, title, kind, revision, unresolvedLinks, citationCount, badCitations, clampedCitations }`
-   instead of echoing the page; `wiki_patch` returns the same). Include a 2–4 sentence
-   summary, key moments as citation links, and `[[links]]` to people and bits. If the session
-   already has a recap (often a detailed one from `detailed-wiki`, with Rundown / Best moments
-   sections), don't replace it with a short one: add to it with `wiki_patch` and `baseRevision`,
-   keeping its structure. `bodyMd` is
+   instead of echoing the page; `wiki_patch` returns the same). For a detailed recap follow
+   Recap layout below; a quick one is the opening paragraph, Best moments and `[[links]]` to
+   people and bits. If the session already has a recap (often a detailed one from
+   `detailed-wiki`), don't replace it with a short one: add to it with `wiki_patch` and
+   `baseRevision`, keeping its structure. `bodyMd` is
    raw Markdown stored as sent — don't JSON-escape quotes or newlines inside it.
 5. People and bits: add what this session revealed (new facts, callbacks, quotes) under a dated
    heading, each with a citation, and link back to the recap. Create a page only for someone or something that will
@@ -60,6 +60,54 @@ pages), use the `detailed-wiki` skill instead.
    yet. Create those pages or fix the titles as you go, or leave a link dim on purpose and say so.
    Run `wiki_lint` for the show only after a larger batch of edits, for what single saves don't
    show: pages nothing links to (`orphans`) and older broken links or citations.
+
+## Recap layout
+
+The layout every detailed recap follows (`detailed-wiki`'s `session-recap` and
+`knowledge-graph`'s `session-document` agents point here). A recap is written for a fan who
+missed the episode, and each cited sentence is also a search moment, so it serves both. The
+episode's topics and events already chapter it minute by minute and are searchable on their own:
+don't repeat them as a full rundown. (A blind test of this layout against a rundown found readers
+preferred it in every episode, it made no attribution errors, and search found as many moments.)
+
+```
+**Show:** [[Show]] · **Episode:** 884 (2026-11-05) · **Host:** [[Host]] · **Guest:** Name
+
+<What the episode was, 3–5 sentences: who is on, the premise, the mood, why it's worth a watch.>
+
+## <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3620)
+<2–6 sentences telling it: the set-up, what happened, the line that landed (quoted), how the
+room reacted. Every specific claim cites its range.>
+
+## … (4–8 stories per episode: the ones a fan would retell)
+
+## Best moments
+- <6–12 lines, each the actual quote with who said it> [00:23:05](@1385-1404)
+
+## Running bits and callbacks
+- <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
+
+## Also in this episode
+- [00:12:36](@756-817) <one line per moment the stories don't cover: smaller stories, guests'
+  side remarks, every ad read and plug, clips played — so nothing clip-worthy is missing>
+
+← [[previous recap]] · [[next recap]] →
+```
+
+- **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
+  editor would look for. The stories carry the telling; the index is short.
+- **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
+  not "they discuss X".
+- **Sentences are moments.** One citation per sentence, at its end; the sentence names who and
+  what (full name at its first mention in a section, then the first name or an alias the page
+  has — aliases tag too). Link the people a story is about in the sentences about them, not only
+  in its first line, so person searches find every moment.
+- **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
+  can scan times; story headings may carry the story's whole range.
+- **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
+  reappear in its story only as the quote.
+- An episode with a fixed format (letters, headlines, games) may name sections after its
+  segments; the same rules apply.
 
 ## Citations
 
