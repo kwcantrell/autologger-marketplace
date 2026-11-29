@@ -49,28 +49,30 @@ Per session, in order:
    whose message says viewers flagged it.
 5. **Recap**: read the existing one first (`wiki_get {showId, title}`) and keep its aliases; then
    `wiki_upsert {kind: "session", sessionId, title, aliases}`:
-   - a context line (`**Show:** … · **Episode:** … · **Host:** …`), then an opening paragraph that
-     stands alone;
-   - `## Rundown` following your topics — **every story, letter, headline and segment item**, with
-     names, numbers and places — then `## Best moments` (as many quotable lines as the episode
-     has, usually 8–15), `## Running bits`, `## People and things mentioned`, `## Plugs` /
-     `## Sponsors` when present; depth matters as much as structure;
+   - follow **Recap layout** in `autologger:show-wiki`: context line, opening paragraph, 4–8 told
+     stories with the real quotes, `## Best moments`, `## Running bits and callbacks`, then
+     `## Also in this episode` — one clock-labelled sentence for every other story, letter or
+     headline, in running order — and `## Sponsors and plugs`, so nothing clip-worthy is missing
+     (your topics are the checklist); no full rundown;
    - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
      viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
-   - **one claim per list item or sentence, each with its own range citation**
+   - **one claim per sentence or list item, each with its own range citation**
      `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` to every allowed page the claim is about, in
-     that same sentence before the citation; a link never tags a citation in another clause, so a
-     sentence covering several moments separates them with `;` or full stops, each ending in its
-     own citation; plain text for names without a page;
+     that same sentence before the citation (a one-citation paragraph tags every link in it, so
+     keep a story's links in the sentences they belong to); plain text for names without a page;
    - labels: the server rewrites a label's leading timecode to the cited start on save (listed in
      `relabeledCitations`), so don't spend a second save fixing label_mismatch;
-   - full names at the start of each block; absolute dates; uncertainty stated in the sentence;
+   - full name at a person's first mention in a section, then the first name or an alias; absolute
+     dates; uncertainty stated in the sentence;
    - bottom nav `← [[prev]] · [[next]] →`;
    - drafted in a local file? Don't paste it into the call: `wiki_createUpload {showId}`, run its
-     `curl` command with FILE replaced by your file (`@recap.md`), then `wiki_upsert` with
-     `bodyUploadId` instead of `bodyMd`;
-   - fix every `badCitations` entry with `wiki_patch`.
+     `curl` command with FILE replaced by your file (`curl -sfT recap.md <uploadUrl>`), then
+     `wiki_upsert` with `bodyUploadId` instead of `bodyMd`;
+   - one recap per session: if the session already has one (`wiki_upsert` answers `conflict`
+     naming it), update that page instead of creating another;
+   - fix every `badCitations` and `brokenCitations` entry with `wiki_patch` (a citation takes
+     single brackets: `[00:00:11](@…)`, never `[[00:00:11]](@…)`).
 6. **Notes** → `<notes>/<sessionId>.md`: cited bullets (long form
    `[EP HH:MM:SS](/sessions/<id>?t=<start>&to=<end>)`, each range tight to the item) about
    recurring people, bits (one bullet per story/letter/headline), running jokes, plugs, the names
@@ -82,7 +84,9 @@ Work files (drafts, helper scripts): only in your own work folder, `<notes>/w-<y
 sessionId>/` unless the brief names another — never at the notes folder's top level, which other
 agents share. Notes files go where step 6 says.
 
-Accuracy: nothing from memory; names only as in the transcript; attribute by content.
+Accuracy: nothing from memory; names only as in the transcript; attribute by content, and say
+in the sentence when the transcript doesn't settle who said something or how a name is spelled
+(`autologger:show-wiki`, Citations).
 
 Return only, per session: topics, events, recap revision and citation count, hotspots used (of
 those listed), notes path, or why it was skipped; plus any tool problem in one line.

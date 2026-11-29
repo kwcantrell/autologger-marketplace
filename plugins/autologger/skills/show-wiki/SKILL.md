@@ -35,11 +35,11 @@ pages), use the `detailed-wiki` skill instead.
    `pageId` matches by title or alias, so reuse the exact existing title.
 4. Recap page: `wiki_upsert` with `kind: "session"` and `sessionId` (returns
    `{ id, title, kind, revision, unresolvedLinks, citationCount, badCitations, clampedCitations }`
-   instead of echoing the page; `wiki_patch` returns the same). Include a 2–4 sentence
-   summary, key moments as citation links, and `[[links]]` to people and bits. If the session
-   already has a recap (often a detailed one from `detailed-wiki`, with Rundown / Best moments
-   sections), don't replace it with a short one: add to it with `wiki_patch` and `baseRevision`,
-   keeping its structure. `bodyMd` is
+   instead of echoing the page; `wiki_patch` returns the same). For a detailed recap follow
+   Recap layout below; a quick one is the opening paragraph, Best moments and `[[links]]` to
+   people and bits. If the session already has a recap (often a detailed one from
+   `detailed-wiki`), don't replace it with a short one: add to it with `wiki_patch` and
+   `baseRevision`, keeping its structure. `bodyMd` is
    raw Markdown stored as sent — don't JSON-escape quotes or newlines inside it.
 5. People and bits: add what this session revealed (new facts, callbacks, quotes) under a dated
    heading, each with a citation, and link back to the recap. Create a page only for someone or something that will
@@ -61,6 +61,93 @@ pages), use the `detailed-wiki` skill instead.
    Run `wiki_lint` for the show only after a larger batch of edits, for what single saves don't
    show: pages nothing links to (`orphans`) and older broken links or citations.
 
+## Recap layout
+
+The layout every detailed recap follows (`detailed-wiki`'s `session-recap` and
+`knowledge-graph`'s `session-document` agents point here). A recap is written for a fan who
+missed the episode, and each cited sentence is also a search moment, so it serves both. The
+episode's topics and events already chapter it minute by minute and are searchable on their own:
+don't repeat them as a full rundown. (A blind test of this layout against a rundown found readers
+preferred it in every episode, it made no attribution errors, and search found as many moments.)
+
+```
+**Show:** [[Show]] · **Episode:** 884 (2026-11-05) · **Host:** [[Host]] · **Guest:** Name
+
+<What the episode was, 3–5 sentences: who is on, the premise, the mood, why it's worth a watch.>
+
+## <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3620)
+<2–6 sentences telling it: the set-up, what happened, the line that landed (quoted), how the
+room reacted. Every specific claim cites its range.>
+
+## … (4–8 stories per episode: the ones a fan would retell)
+
+## Best moments
+- <6–12 lines, each the actual quote with who said it> [00:23:05](@1385-1404)
+
+## Running bits and callbacks
+- <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
+
+## Also in this episode
+- [00:12:36](@756-817) <one full sentence per moment the stories don't cover, in running order,
+  naming who and what: smaller stories, side remarks, clips played — nothing clip-worthy missing>
+
+## Sponsors and plugs
+- [00:10:39](@639-715) <who reads which ad (codes, URLs), and what is plugged>
+
+← [[previous recap]] · [[next recap]] →
+```
+
+- **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
+  editor would look for. The stories carry the telling; "Also" stays in running order, one
+  sentence per moment (each is a search result read on its own, so not a bare fragment), and
+  merges small beats of one stretch into one line rather than growing past ~40 lines.
+- **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
+  not "they discuss X".
+- **Sentences are moments.** One citation per sentence, at its end; the sentence names who and
+  what (full name at its first mention in a section, then the first name or an alias the page
+  has — aliases tag too). Link the people a story is about in the sentences about them, not only
+  in its first line, so person searches find every moment.
+- **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
+  can scan times; story headings may carry the story's whole range.
+- **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
+  reappear in its story only as the quote.
+- An episode with a fixed format (letters, headlines, games) may name sections after its
+  segments; the same rules apply.
+
+## Shared page layout
+
+Bit, topic and person pages and the hub's opening follow the same idea as recaps: tell it for a
+fan, with the real lines, then a complete, clock-labelled index for finding clips. (Blind tests on
+bits, topics, people and hub openings preferred this to synthesis bullets plus by-episode lists in
+every pair, found clips as well or better, and search found as many moments.)
+
+- **Bit** (a segment, running joke, catchphrase): one or two sentences on what it is; for a
+  format bit a short **How it works** (rules, ratings, how it ends); the **story** of the bit in
+  2–4 short paragraphs (first time with the line, how it escalated, its best instances quoted,
+  what viewers call it); **Best of** (3–8 lines as said); **Every appearance** — one sentence per
+  instance, clock label first, grouped by episode, or by theme where that's how fans hunt them
+  ("every Leroy name").
+- **Topic** (a story or theme across episodes): what it is and why it keeps coming up; **the story
+  so far** in order, in the words used, with who said it (headed sections when it is long); **Key
+  moments**; **Every mention** — one sentence per moment, clock label first.
+- **Person**: who they are on the show(s), as said on air; a **profile through their best
+  stories** grouped by theme (family, career, on-air habits), quoting them; **Best lines**;
+  **Appearances** — one sentence per appearance with its clock label, ad reads and plugs grouped
+  in their own line or section rather than left as a catch-all.
+- **Hub opening** (before the episode guide): 3–6 sentences for a newcomer — what the show is,
+  who hosts, what an episode feels like, the bits and people fans love, and a quoted line or two
+  that captures it, cited. State only what the episodes show: "each episode opens with…" needs
+  every episode checked. The episode guide table and the sponsor and schedule sections stay
+  reference-style.
+
+Index lines are search results read on their own: a full sentence each, naming who and what, one
+moment per line (never several citations strung on one line with `;`), with the clock time
+visible in the label (`[00:23:05](@<sessionId>:1385-1404)`, or `[Ep 28 · 00:23:05]` on pages
+spanning episodes) — a bare `[Ep 28]` hides the time. A moment told in the story appears once in
+the index as one line. Say what the transcript doesn't settle in a few words ("the transcript
+gives this to an unlabelled voice"), not as an argument about speaker labels; flag an odd quote
+copied as transcribed ("as transcribed"). No dates or sequences the sources don't give.
+
 ## Citations
 
 The rules every AutoLogger wiki writer follows (`detailed-wiki` and its `session-recap` agent
@@ -78,6 +165,13 @@ tool description — read it rather than guessing.
   in `relabeledCitations` — a later `find` must use the stored label.
 - Every specific claim gets one, checked against the transcript text you read — no facts from
   memory.
+- **Say what the sources don't settle, in the sentence itself.** Credit a line to the speaker its
+  transcript label (or the words around it) gives. When the label and the content or the comments
+  disagree — viewers credit a quip to the host, but the transcript keeps it in the guest's turn —
+  don't pick one: "a 'Yeah. It's great' follows; viewers credit Tom, the transcript keeps it in
+  Kevin's turn". Write a name heard but not confirmed with its caveat ("Katie Fang, as
+  transcribed"), and state only what was said, not who it must have been ("a Cuban federal judge
+  was the last tested", not the name you inferred).
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 

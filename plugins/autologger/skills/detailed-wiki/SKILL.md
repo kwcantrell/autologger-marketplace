@@ -70,16 +70,19 @@ Writers of shared pages must never edit the same page. Split them, for example:
   episode, mentions in other episodes found with `search`, links to topic pages).
 
 Give both the notes folder, the fixed list of new page titles (both may link them) and these rules:
-read before writing; keep titles, aliases and voice; organise by theme with a short "By episode"
-list where useful; convert bare timecodes to citations; never invent facts;
+read before writing; keep titles, aliases and voice; lay pages out per `autologger:show-wiki`
+Shared page layout (story with the real lines, best-of, then a clock-labelled index); convert bare timecodes to citations; never invent facts;
 `wiki_patch` for small edits (its result lists `unresolvedLinks`, like `wiki_upsert`'s; an edit
-with `all: true` replaces every occurrence, e.g. to link each mention of a name at once); long
-bodies drafted in local files go up with `wiki_createUpload` + PUT and `bodyUploadId`; `baseRevision` (the revision you read) on every edit of an
+with `all: true` replaces every occurrence outside existing links and citation labels, e.g. to
+link each mention of a name at once; `wiki_list {find}` returns the raw Markdown lines holding a
+text, to copy an exact `find` without reading whole pages); long bodies drafted in local files go
+up with `wiki_createUpload` + `curl -sfT <file> <uploadUrl>` and `bodyUploadId`; `baseRevision` (the revision you read) on every edit of an
 existing page, and on `conflict` re-read and redo rather than overwrite; check every fact against the recap or `transcript_text` before saving
 — drop what can't be confirmed rather than keep it.
 
-The hub page (`kind: "hub"`, one per show): what the show is, an episode guide table (`[[recap]]` + one line each), and sections
-linking recurring people, topics, bits and question pages.
+The hub page (`kind: "hub"`, one per show): a newcomer's opening (Shared page layout), an episode
+guide table (`[[recap]]` + one line each), and sections linking recurring people, topics, bits and
+question pages.
 
 ## Citations (all pages)
 

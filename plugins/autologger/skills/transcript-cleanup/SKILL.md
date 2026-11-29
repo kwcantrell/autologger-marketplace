@@ -48,8 +48,9 @@ Errors are usually **systematic**: fix patterns, not single words.
    `media_retranscribe` is cheaper than splitting by hand (it replaces manual edits — do it first).
 3. **List the error patterns** before editing, each with an example and a count
    (`transcript_find` with `countOnly: true` gives per-pattern counts in one call; with `showId` or
-   `teamId` instead of `sessionId` it counts every session at once, and with `speakers` per
-   speaker). Typical:
+   `teamId` instead of `sessionId` it counts every session at once — without `countOnly` it
+   returns up to 50 lines grouped by session — and with `speakers` per speaker). Plain patterns
+   match inside words ("Bert" in "liberty"): pass `wholeWord: true` for names. Typical:
    - names and brands misheard as common words or as **other key terms** ("Rotten Tom Segura",
      D'Angelo → "Deion Sanders"): search the key terms themselves to spot bleed — the transcribe
      job's result (`jobs_list`) also names key terms glued to other words ("LeeAnnemi");
@@ -57,12 +58,17 @@ Errors are usually **systematic**: fix patterns, not single words.
      regex `\m[0-9]{2}:[0-9]{2}\M`), sponsor URLs glued together;
    - technical talk: "dr" → "doctor", "dsdt", "x2" for "x squared", "onex", "ms" for meters.
 4. **Find the lines.** One `transcript_find` call with all patterns (`patterns: [...]`,
-   `regex: true` uses PostgreSQL syntax, e.g. `\mdoctor\M`). The result is `{ total, lines }`;
-   each line lists `matches` and `patternIndexes`; `context: 1` adds neighbours; `idsOnly: true`
-   returns just `{ id, startSec, speaker }`. `\m`/`\M` treat apostrophes as word boundaries, so
-   check `matches`.
+   `wholeWord: true` for whole words, `regex: true` for PostgreSQL syntax — regex syntax in a
+   plain pattern is refused). The result is `{ total, lines }`; each line lists `matches` and
+   `patternIndexes`; `context: 1` adds neighbours; `idsOnly: true` returns just
+   `{ id, startSec, speaker }`.
 5. **Fix systematic patterns with rules.** `transcript_replace` with `rules` and `dryRun: true`
-   returns counts per rule plus 5 trimmed samples; review, then run it again without `dryRun`.
+   returns counts per rule plus 5 trimmed samples (to write every case of a word one exact way,
+   e.g. HIMSS/himss → Hims, use one rule with `preserveCase: false`; and, for `caseSensitive` rules,
+   `caseNearMisses`: the same words in another case, which the rule skips); review, then run it
+   again without `dryRun`. A rule can't tell a quoted mistake (a host mocking the
+   mispronunciation) from a real one: look at the samples and leave those stretches out with
+   `fromSec`/`toSec`.
    Don't pass `compact: false` — the full before/after of every line can be tens of KB on a long
    session. Add rules that will recur to the show with `shows_update`
    (`transcriptRules`, the full ordered list). Guest-specific fixes stay on the session.
