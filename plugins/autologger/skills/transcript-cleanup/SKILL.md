@@ -23,12 +23,20 @@ Errors are usually **systematic**: fix patterns, not single words.
    `[@seconds]` stamp per segment, which is also that segment's ref for the edit tools) — no second
    pass in lines format. "(transcript is empty: no speech detected)" is final: nothing to clean. The
    result's `totalSegments` and `durationSec` tell you how to page: about 25-minute windows
-   (`fromSec`/`toSec`) for hour-long sessions; pages don't overlap.
+   (`fromSec`/`toSec`) for hour-long sessions; pages don't overlap. A page that would pass
+   `maxChars` (40000 by default) stops early: read on from its `nextFromSec`.
 2. **Speakers.** Rename `Speaker 1`, `Speaker 2`, … with `transcript_renameSpeaker` once the
    transcript says who they are; never guess a name it doesn't support. Promos, intro stings and
    music get their own label for just that stretch: `transcript_renameSpeaker` with
    `fromSec`/`toSec` (and no `from` to relabel everyone in the range, e.g. "Promo" for 0–47 s). Clips
    or songs played inside the show get "Clip" / "Music"; an unnamed third voice, "Producer".
+   **Merged voices:** diarization sometimes puts two people under one label (two hosts, a
+   producer and phone callers). Relabel only the stretches the text settles (a name said, a reply
+   to a question, "I" statements only one of them can make) — many stretches in one call with
+   `transcript_renameSpeaker {ranges: [{fromSec, toSec, to, from?}, …]}` — and leave the rest
+   generic. Never assign long stretches by guess, and say in the notes which attribution is
+   uncertain. Afterwards, `transcript_find {speakers: ["Speaker 1", …]}` lists every line still
+   under a generic label.
    A line holding two voices: `transcript_splitSegment` with `atText` (the phrase where the second
    speaker starts; prefer it — imported transcripts have interpolated word timings, so `atSec` is
    approximate there) or `atSec`, then rename the new piece. To find them, run `transcript_find` with
