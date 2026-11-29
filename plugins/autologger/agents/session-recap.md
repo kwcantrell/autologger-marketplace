@@ -18,6 +18,9 @@ For each session:
    why), write no recap for that session and report the reason. Diarization
    can merge or swap speakers: attribute lines by content, and run `transcript_find` `suspect: true`
    to see the turns most likely to mix two voices before quoting from them.
+   Also read the audience signal: `comments_list {sessionId, groupBy: "hotspot", limit: 15}` and
+   `{sessionId, replies: false, limit: 40}` (empty without YouTube comments — then skip it), and
+   use it per the Audience comments section of `autologger:show-wiki`.
 2. Read the existing recap if there is one (`wiki_get` {showId, title} with the title you were given).
 3. `wiki_upsert` {showId, kind: "session", sessionId, title, bodyMd} (returns a compact summary;
    a body drafted in a local file goes up with `wiki_createUpload` + PUT and `bodyUploadId`
@@ -26,7 +29,8 @@ For each session:
    - `## Guest` — background as told, linked `[[Guest]]` if that page exists;
    - `## Rundown` — one `###` per segment in order (follow topics, merge tiny ones), heading with a
      citation for the whole range, 2–5 sentences with names, numbers and stories, citing moments;
-   - `## Best moments` — 5–10 cited quotes or moments;
+   - `## Best moments` — 5–10 cited quotes or moments, including the strongest hotspots the
+     transcript confirms (the sentence says viewers flagged it);
    - `## Running bits` — cited appearances of the show's recurring bits (omit if none);
    - `## People and things mentioned` — `[[links]]` only to pages that exist, others plain text;
    - `## Sponsors` — cited ad reads, if any;
@@ -42,6 +46,7 @@ For each session:
 Drafts and helper scripts go only in your own work folder, `<notes folder>/w-<sessionId>/` —
 other recap agents share the notes folder. Write NOTES FOR SHARED PAGES to `<notes folder>/<sessionId>.md` (create it with your file tools) as
 cited bullets — host facts; the guest's key facts; other existing people mentioned;
-appearances of recurring bits; recurring themes (named); candidate new pages (people/topics that
+appearances of recurring bits; recurring themes (named); names viewers use in the comments
+for bits and people (quoted); candidate new pages (people/topics that
 likely recur, and why). Then return only a short summary per session: title, revision, approximate
 citation count, the notes file path, and one line if a tool misbehaved.

@@ -81,6 +81,44 @@ tool description — read it rather than guessing.
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 
+## Audience comments
+
+The rules for using a session's YouTube comments (`find-moments`, `detailed-wiki`,
+`knowledge-graph` and their agents point here). Sessions imported from YouTube can have them
+(`media_importComments`); `comments_list` returns `[]` / no hotspots when they don't — then skip
+this. Tool details (filters, how hotspots are scored) are in the `comments_list` description.
+
+- **Comments are leads, not sources.** `comments_list {sessionId, groupBy: "hotspot"}` ranks the
+  moments viewers' timestamps point at; `{sessionId, replies: false, limit: 40}` gives the top
+  comments. Check each hotspot in the transcript (`startSec - 30` to `endSec + 90`; no extra call
+  when you already read the whole transcript) and write only what the transcript says — a
+  comment's timestamp can be off by a minute, its paraphrase wrong, or its claim untrue. A
+  comment that describes several things counts only for what is said at its timestamp.
+- **Merge** hotspots a few seconds or minutes apart that point at the same moment into one.
+- **Flag the strongest few**, not every hotspot: about the top five by score that the transcript
+  confirms (fewer when scores are low). Lower ones can be covered like any other moment, without
+  the viewer mention.
+- **Cite the transcript range**, never a comment. Say in the sentence that viewers singled the
+  moment out, in varied words ("— the moment viewers flagged most in the comments", "which
+  viewers pointed to", "a favourite in the comments"), so it stays findable as an audience
+  favourite.
+- **Attention is not praise.** Keep the viewer mention off, and judge the moment on the
+  transcript alone, when the comments are:
+  - complaints ("tapped out at 16:57") or skip markers ("skip to 15:24", "starts at 3:20");
+  - corrections or doubts about what someone said ("that was John Walsh, not Chris Hansen") —
+    never state the correction as fact unless the transcript settles it;
+  - a short list of a few timestamps with labels ("6:20 - rant… 11:38 - ad"): a chapter list,
+    not a vote (the server only leaves out lists with more than 3 timestamps);
+  - about something only visible (a face, a cat on camera): the transcript can't confirm it, so
+    pages leave it out; `find-moments` may list it as "visual — not in the transcript".
+- **Running bits:** names and phrases viewers use for a recurring bit ("the Mountain Dew ads")
+  are evidence that it recurs and candidate aliases when specific; they never replace the show's
+  own name for it. Search every spelling (the transcript's, which may be misheard, the show's,
+  joined and split forms: "FedSmoker" / "fed smoker"); when viewers spell a name differently
+  from the transcript ("Ciccio Bomba" vs "Chicha Bumba"), flag it for `transcript-cleanup`.
+- Commenters are not named (only the uploader's own comments carry a name). Don't quote comments
+  as facts about people.
+
 ## Formatting and links
 
 - Tables render (GFM). Inside a table cell, escape the pipe of an aliased link: `[[Title\|label]]`.

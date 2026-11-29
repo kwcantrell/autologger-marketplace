@@ -16,8 +16,8 @@ buttons, episode order); the page titles you may link — show pages and team wi
 `[[Title]]` on a recap reaches a team page by title, so link both the same way; a notes folder.
 
 Load the skills `autologger:transcript-cleanup`, `autologger:session-topics`,
-`autologger:log-moments` and `autologger:show-wiki` (Citations section) once and follow them; the
-conventions file overrides their defaults.
+`autologger:log-moments` and `autologger:show-wiki` (Citations and Audience comments sections)
+once and follow them; the conventions file overrides their defaults.
 
 Per session, in order:
 
@@ -28,6 +28,9 @@ Per session, in order:
    needed (a ref two segments share fails listing both ids — use one of them).
    Don't read it again — later steps work from this read (`transcript_find` for targeted checks).
    No segments? The text says why; write nothing for that session and report the reason.
+   **Audience signal**, in the same pass: `comments_list {sessionId, groupBy: "hotspot", limit: 15}`
+   and `comments_list {sessionId, replies: false, limit: 40}` (empty when the session has no
+   YouTube comments — then skip it). Keep the hotspots the transcript confirms for steps 4–6.
 2. **Clean** per `transcript-cleanup`: speakers per the roster (`transcript_renameSpeaker`, ranges
    for Crew/Clip), systematic errors with `transcript_replace` (dry run, then apply), one-off lines
    with `transcript_updateSegments` (`@<sec>` refs as segmentId), spills across speaker changes with
@@ -42,7 +45,8 @@ Per session, in order:
 3. **Topics** (`topics_replace`): 10–25 per hour, specific titles, a one-line summary naming the
    people and bits involved (summaries are matched against entity names).
 4. **Events** (`events_createMany`) with the conventions' buttons, ~25–60 per hour; names in the
-   message.
+   message. The hotspots you flag in the recap get an event too (Funny moment, Quote… as fits)
+   whose message says viewers flagged it.
 5. **Recap**: read the existing one first (`wiki_get {showId, title}`) and keep its aliases; then
    `wiki_upsert {kind: "session", sessionId, title, aliases}`:
    - a context line (`**Show:** … · **Episode:** … · **Host:** …`), then an opening paragraph that
@@ -51,6 +55,8 @@ Per session, in order:
      names, numbers and places — then `## Best moments` (as many quotable lines as the episode
      has, usually 8–15), `## Running bits`, `## People and things mentioned`, `## Plugs` /
      `## Sponsors` when present; depth matters as much as structure;
+   - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
+     viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
    - **one claim per list item or sentence, each with its own range citation**
      `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` to every allowed page the claim is about, in
@@ -68,7 +74,8 @@ Per session, in order:
    - fix every `badCitations` entry with `wiki_patch`.
 6. **Notes** → `<notes>/<sessionId>.md`: cited bullets (long form
    `[EP HH:MM:SS](/sessions/<id>?t=<start>&to=<end>)`, each range tight to the item) about
-   recurring people, bits (one bullet per story/letter/headline), running jokes, plugs, and
+   recurring people, bits (one bullet per story/letter/headline), running jokes, plugs, the names
+   viewers use in the comments for bits and people (quoted, as alias or bit evidence), and
    candidate shared pages with why — flag anything that sounds like it spans the team's other
    shows (a guest from a sister show, a cross-show bit) as a team-wiki candidate.
 
@@ -78,5 +85,5 @@ agents share. Notes files go where step 6 says.
 
 Accuracy: nothing from memory; names only as in the transcript; attribute by content.
 
-Return only, per session: topics, events, recap revision and citation count, notes path, or why it
-was skipped; plus any tool problem in one line.
+Return only, per session: topics, events, recap revision and citation count, hotspots used (of
+those listed), notes path, or why it was skipped; plus any tool problem in one line.
