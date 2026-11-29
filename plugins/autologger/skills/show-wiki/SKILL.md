@@ -112,6 +112,13 @@ room reacted. Every specific claim cites its range.>
   hunting a moment scans the labels, not sixty sentences. (In a blind test readers found
   moments faster in a labelled rundown than in unlabelled lines, in four recaps of six.) Vary
   how lines open: a list where every line starts "[[Host]] says" is tiring and can't be scanned.
+- **The index is not optional.** "Also in this episode" is there even when every segment got
+  its own story: it is how a reader finds a moment by scanning, and it lists what the stories
+  left out (in a blind test readers found moments slower in the one recap that dropped it).
+- **The page is for readers only.** Notes for whoever asked for it (candidate pages, what the
+  tool could not tell, "the recaps list no sponsor read", "the diarizer mixed both hosts") go in
+  your report, never in the page. Say an uncertainty in a reader's words: "the transcript does
+  not say who reads it".
 - **A solo episode still has stories.** A monologue is told the same way: titled sections for
   its main arguments or riffs, with the lines as said, then the labelled index. Don't flatten it
   into one long list of "he says".
