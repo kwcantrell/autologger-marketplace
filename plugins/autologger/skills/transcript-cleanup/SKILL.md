@@ -63,7 +63,8 @@ Errors are usually **systematic**: fix patterns, not single words.
    `patternIndexes`; `context: 1` adds neighbours; `idsOnly: true` returns just
    `{ id, startSec, speaker }`.
 5. **Fix systematic patterns with rules.** `transcript_replace` with `rules` and `dryRun: true`
-   returns counts per rule plus 5 trimmed samples (and, for `caseSensitive` rules,
+   returns counts per rule plus 5 trimmed samples (to write every case of a word one exact way,
+   e.g. HIMSS/himss → Hims, use one rule with `preserveCase: false`; and, for `caseSensitive` rules,
    `caseNearMisses`: the same words in another case, which the rule skips); review, then run it
    again without `dryRun`. A rule can't tell a quoted mistake (a host mocking the
    mispronunciation) from a real one: look at the samples and leave those stretches out with

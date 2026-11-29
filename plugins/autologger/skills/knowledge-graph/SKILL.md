@@ -158,11 +158,13 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    one recurring fact with a quote from each episode ("credits the network in all three
    episodes") is fine as it is; a table row whose link columns come before its citation
    (`row_columns`) gets the citation moved before them. Review every `unheardLinks` item too: a
-   citation tagging a page whose name is not heard in the cited range (a sponsor link on another
-   sponsor's read, a summary sentence citing the opening) — move the link or the citation. Both
-   lists carry the block's raw `markdown` to copy into a `wiki_patch` find. A block checked and
-   right as it is gets ` <!-- reviewed -->` appended (hidden on the page) so lint stops listing
-   it. `untaggableNames` lists titles and aliases too short to tag topics and events (under 3
+   citation tagging a person who is neither named nor speaking in the cited range (a link that
+   belongs to the neighbouring citation, a summary sentence citing the opening) — move the link
+   or the citation, and lint again until `counts.unheardLinks` stops dropping (40 are listed per
+   call). Both lists carry the block's raw `markdown` to copy into a `wiki_patch` find. A block
+   checked and right as it is gets ` <!-- reviewed -->` appended (hidden on the page, recorded
+   in the change log) so lint stops listing it; finish with one `wiki_lint {includeReviewed:
+   true}` and `graph_entity` session lists, since a reviewed block can still hide a mis-tag. `untaggableNames` lists titles and aliases too short to tag topics and events (under 3
    characters, except capitals like "AI").
 2. `graph_entity` for every shared page (team pages with `{teamId}`, so `sessions` lists every
    show's): `momentCount` > 0; `sessions` match the notes; `related`
