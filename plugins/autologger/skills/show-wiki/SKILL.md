@@ -138,6 +138,13 @@ room reacted. Every specific claim cites its range.>
   sentence, before its citation ("[[Joey Diaz]] says no" tags Joey Diaz; "Joey Diaz says no"
   tags nothing). Never after the full stop (`…no. [[Joey Diaz]] [cite]` attaches the name to the
   next sentence) and never as "(see [[Joey Diaz]])".
+- **Links read as prose.** A link sits on a name the sentence would use anyway
+  (`[[Bert Kreischer|Bert]] says…`); never bend a sentence to carry one ("says of [[Religion]]",
+  "the phone of [[Bert Kreischer]]", a topic tacked on the end). People and bits are named in the
+  sentences about them, so they get their links there. A topic the sentence doesn't name stays
+  unlinked in it — the topic's own page cites the moment — or is linked on the words that mean
+  it (`[[Religion|the church]]`). One link per page per sentence: a recap with 150 links for 90
+  sentences is hard to read (a blind test marked such pages down for it).
 - **Abbreviations don't end a sentence**: "Dr. Drew", "Mr. Wonderful", "M. Night Shyamalan" and
   "Ep. 28" keep the links before them; write them normally.
 - **Attribution first, quote last.** When a quote ends in its own `?`, `!` or `.`, write who

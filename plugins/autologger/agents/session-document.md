@@ -65,8 +65,9 @@ Per session, in order:
      viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
    - **one claim per sentence or list item, each with its own range citation**
-     `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` to every allowed page the claim is about, in
-     that same sentence before the citation (a one-citation paragraph tags every link in it, so
+     `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` on the people and bits the sentence names (a topic only
+     where the sentence names it; never a link forced in as "says of [[Topic]]"), in that same
+     sentence before the citation (a one-citation paragraph tags every link in it, so
      keep a story's links in the sentences they belong to); plain text for names without a page;
    - labels: the server rewrites a label's leading timecode to the cited start on save (listed in
      `relabeledCitations`), so don't spend a second save fixing label_mismatch;

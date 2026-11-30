@@ -149,8 +149,9 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
   episode guide **once** (a table with summaries, segments and one citation per row);
 - every cited sentence has its **own tight citation** (the stretch where it is said, usually
-  under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people, bits and
-  topics it is about in that sentence, and **names its subject** ("Joe DeRosa says…", never
+  under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people and bits
+  it names in that sentence (topics only where the sentence names them; `show-wiki`, "Links read
+  as prose"), and **names its subject** ("Joe DeRosa says…", never
   "He…"); each moment once in the story and once as an index line;
 - framing only as the transcript supports it (a crew member who chimes in is not a "co-host");
 - writers work from the recaps and notes but **open `transcript_text` around every range they
