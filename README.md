@@ -42,8 +42,8 @@ access the first time; run `/mcp` to sign in) and adds skills that use it.
 | `/autologger:session-dashboard` | Designs a declarative dashboard (live queries + computed stats). |
 | **Document the show** | |
 | `/autologger:show-wiki` | Writes a session recap and updates people / recurring-bit pages. |
-| `/autologger:detailed-wiki` | Builds a detailed, cited wiki for a whole show: an in-depth recap per session (written in parallel by the `session-recap` agent), then host, guest, bit, topic and hub pages from those recaps. |
-| `/autologger:knowledge-graph` | The full pipeline that makes a show searchable as a knowledge graph: show-wide conventions first, one read per session (cleanup, topics, events and a recap written as findable moments, by the `session-document` agent), shared entity pages, then a check with `graph_entity` and `moments_search`. Needs AutoLogger with the knowledge-graph tools. |
+| `/autologger:detailed-wiki` | Shortcut for `knowledge-graph` at its `recaps` level: a detailed, cited recap per session, then host, guest, bit, topic and hub pages, for shows whose transcripts are already clean. |
+| `/autologger:knowledge-graph` | The whole-show pipeline that makes a show (or team) searchable as a knowledge graph: show-wide conventions first, one read per session (cleanup, topics, events and a recap written as findable moments, by the `session-document` agent), shared entity pages, then a check led by `wiki_lint` and `graph_entities`. Level `recaps` skips cleanup, topics and events. |
 | **Look things up (read-only)** | |
 | `/autologger:find-moments` | Quick lookup across sessions, answered in chat with timecodes; nothing saved. Also finds the moments viewers flagged in YouTube comments. For answers worth keeping, use `autologger-ask`. |
 | `/autologger:session-brief` | Editor / producer / social brief for one session, in chat. |

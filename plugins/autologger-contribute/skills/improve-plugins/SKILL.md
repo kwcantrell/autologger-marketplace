@@ -10,7 +10,7 @@ The marketplace repo (`kwcantrell/autologger-marketplace`) has this shape:
 
 ```
 .claude-plugin/marketplace.json    # every plugin: name, source, version, description, tags, dependencies
-plugins/autologger/                # users: MCP connection + session skills, session-recap and session-document agents
+plugins/autologger/                # users: MCP connection + session skills, session-document agent
 plugins/autologger-ask/            # users: cited show Q&A + clip compilations, session-scan agent
 plugins/autologger-dev/            # contributors: implementation skills, agents, guard hook, dev MCP servers
 plugins/autologger-contribute/     # newcomers: onboarding, workflow, follow-up hook
@@ -51,7 +51,7 @@ inline the rule or say which plugin to install.
   (`claude plugin details <plugin>@autologger` shows the token cost).
 - **One copy per rule.** Tool mechanics (formats, limits, error codes) belong in the MCP tool
   descriptions in the app — point at them rather than restating them. A rule several skills
-  share lives in one skill (e.g. citations in `show-wiki`, shared wiki pages in `detailed-wiki`)
+  share lives in one skill (e.g. wiki writing rules in `show-wiki`, the whole-show pipeline in `knowledge-graph`)
   and the others name it; agents that share setup read a file in `references/` via
   `${CLAUDE_PLUGIN_ROOT}` (substituted in skill and agent bodies, not set in Bash).
 - Read-only skills say so. Write skills in `autologger` / `autologger-ask` mention that changes

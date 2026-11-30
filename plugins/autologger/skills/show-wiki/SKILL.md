@@ -17,8 +17,10 @@ a show page with a team page's title (that save fails with conflict).
 
 The wiki is a knowledge base: back facts with **citations** (see Citations below).
 
-For a whole show or many sessions at once (detailed recaps for every episode, then the shared
-pages), use the `detailed-wiki` skill instead.
+This skill is also the rulebook every AutoLogger wiki writer follows: Recap layout, Shared page
+layout, Citations, How links tag moments, Aliases and Audience comments below. For a whole show or
+many sessions at once, use the `knowledge-graph` skill (its `recaps` level when the transcripts
+are already clean).
 
 ## Steps
 
@@ -38,7 +40,7 @@ pages), use the `detailed-wiki` skill instead.
    instead of echoing the page; `wiki_patch` returns the same). For a detailed recap follow
    Recap layout below; a quick one is Summary, Iconic moments and `[[links]]` to
    people and bits. If the session already has a recap (often a detailed one from
-   `detailed-wiki`), don't replace it with a short one: add to it with `wiki_patch` and
+   `knowledge-graph`), don't replace it with a short one: add to it with `wiki_patch` and
    `baseRevision`, keeping its structure. `bodyMd` is
    raw Markdown stored as sent — don't JSON-escape quotes or newlines inside it.
 5. People and bits: add what this session revealed (new facts, callbacks, quotes) under a dated
@@ -65,8 +67,8 @@ pages), use the `detailed-wiki` skill instead.
 
 ## Recap layout
 
-The layout every detailed recap follows (`detailed-wiki`'s `session-recap` and
-`knowledge-graph`'s `session-document` agents point here). A recap is written for a fan who
+The layout every detailed recap follows (`knowledge-graph`'s `session-document` agent points
+here). A recap is written for a fan who
 missed the episode, and each cited sentence is also a search moment, so it serves both. Its
 `##` sections are **fixed**, in this order, because a site is filled from them by heading (an
 episode page's description from Summary, its featured stories from Main stories, clips and the
@@ -134,9 +136,8 @@ room reacted. Every specific claim cites its range.>
   left out (in a blind test readers found moments slower in the one recap that dropped it).
 - **The page is for readers only.** Notes for whoever asked for it (candidate pages, what the
   tool could not tell, "the recaps list no sponsor read", "the diarizer mixed both hosts") go in
-  your report, never in the page. Say an uncertainty in a reader's words ("one of the hosts
-  says…", "it isn't clear who reads it", "a name that sounds like Katie Fang"), never in the
-  tool's: no "the transcript", "label", "turn", "as transcribed" or "heard as" on a page.
+  your report, never in the page. Say an uncertainty in a reader's words (Citations); saves
+  list the tool's words left on a page as `toolWords`.
 - **A solo episode still has stories.** A monologue is told the same way: titled sections for
   its main arguments or riffs, with the lines as said, then the labelled index. Don't flatten it
   into one long list of "he says".
@@ -221,14 +222,12 @@ Index lines are search results read on their own: a full sentence each, naming w
 moment per line (never several citations strung on one line with `;`), with the clock time
 visible in the label (`[00:23:05](@<sessionId>:1385-1404)`, or `[Ep 28 · 00:23:05]` on pages
 spanning episodes) — a bare `[Ep 28]` hides the time. A moment told in the story appears once in
-the index as one line. Say what isn't settled in a reader's words and briefly ("one of the
-hosts", "a name that sounds like…"), per Recap layout: no "the transcript", "label", "turn" or
-"as transcribed" on a page. No dates or sequences the sources don't give.
+the index as one line, and no two pages list the same items (a topic page links the bit page
+for the bit's stories). No dates or sequences the sources don't give.
 
 ## Citations
 
-The rules every AutoLogger wiki writer follows (`detailed-wiki` and its `session-recap` agent
-point here). Syntax, end-of-audio clamping and the `badCitations` codes are in the `wiki_upsert`
+The rules every AutoLogger wiki writer follows. Syntax, end-of-audio clamping and the `badCitations` codes are in the `wiki_upsert`
 tool description — read it rather than guessing.
 
 - A citation links a claim to the session range it comes from, in seconds from the session start
@@ -254,13 +253,56 @@ tool description — read it rather than guessing.
 - **Nothing that isn't said.** No added detail to make a sentence read better ("his dog Bandit"
   when only "Bandit" is said, "an open micer" for "this kid", a year, a place, who phoned whom).
   A quote is the words as said: trim it, don't reword it or join two lines into one.
+- **Framing only as the sources support it.** A crew member who chimes in is not a "co-host", a
+  thread is not a cause, repeated jokes are not an arc, and a name said a few seconds later
+  settles who was meant. Check whether a line is a played clip before calling it a flub.
+- **Check before saving.** For every sentence that quotes a line or says who said or did
+  something, look at its range again (`transcript_text {ranges, ends: true}`, up to 20 ranges per
+  call, when the turn holds two voices or you're unsure): the speaker by the words themselves,
+  each name and number, the quote's words. Most errors found in testing were a line given to the
+  wrong host and details nobody said.
+- **Tight ranges.** A citation covers the stretch where its sentence is said, usually under ~2
+  minutes (often a setup and a punchline range); saves list longer ones outside tables as
+  `wideCitations`.
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 
+## How links tag moments
+
+`moments_search` and `graph_entity` read every citation as a **moment**: its session range,
+described by the sentence that cites it, filed under the page it is on plus the pages
+`[[linked]]` in its **claim**:
+
+- in a paragraph, the citation's sentence (from the last `.`, `!`, `?` or `;` up to the
+  citation); in a paragraph with one citation, everything up to the end of that sentence;
+- in a list item with at most 3 citations, the whole item — so a list item is one story. Give
+  each episode its own item, or put a comparison across episodes ("in Ep 12 … and again in
+  Ep 14 …") in a paragraph with one citation per part (saves flag a short item citing separate
+  stories as `story_spread`; one recurring fact with a quote from each episode is fine);
+- in a table row, the citation's cell and the cells before it: put the citation before
+  link-only columns (`row_columns`);
+- a heading with a citation is a moment whose only text is the heading.
+
+Topics, events and transcript lines are tagged by name instead: a page's title or an alias said
+as whole words (3+ characters, or two capitals like "AI"). Saves also list `unheardLinks`: a
+person linked to a citation whose range neither names them nor has them speaking — move the link
+or the citation.
+
+## Aliases
+
+Nicknames and real alternate spellings, including ones said on air ("Skank Fest") or used by
+viewers. Aliases tag topics, events and transcript lines too, so **specific names only**: no bare
+first names (a single name only when it is the one form said on air and nobody else in the team
+has it), no generic words ("the show", "Producer", "the special"), no URLs or handles, no
+mishearings (those become show rules in `transcript-cleanup`), and no surname that another page's
+title contains ("Kreischer" for Bert also tags every "LeeAnn Kreischer"). A mispronunciation
+that is itself the joke on air is an alias. `graph_entities` lists a name that tags a large share
+of topics and events as `broadNames`. Change aliases alone with `wiki_patch {pageId, aliases}`.
+
 ## Audience comments
 
-The rules for using a session's YouTube comments (`find-moments`, `detailed-wiki`,
-`knowledge-graph` and their agents point here). Sessions imported from YouTube can have them
+The rules for using a session's YouTube comments (`find-moments`, `knowledge-graph` and its agent
+point here). Sessions imported from YouTube can have them
 (`media_importComments`); `comments_list` returns `[]` / no hotspots when they don't — then skip
 this. Tool details (filters, how hotspots are scored) are in the `comments_list` description.
 
@@ -304,8 +346,8 @@ this. Tool details (filters, how hotspots are scored) are in the `comments_list`
   a team page: the team wiki, then a show page whose name only one show of the team uses); anything
   else renders dim as "No page named …". Before linking, `wiki_list` and reuse the exact titles.
 - For a series of sessions, decide the recap titles up front (e.g. "Chapter 3: <video title>") so
-  recaps can link previous/next and a hub `topic` page can list them all — or use `detailed-wiki`,
-  which owns the rules for writing shared pages after many recaps.
+  recaps can link previous/next and the hub can list them all — or use `knowledge-graph`, which
+  plans the shared pages after many recaps.
 
 ## Report back
 
