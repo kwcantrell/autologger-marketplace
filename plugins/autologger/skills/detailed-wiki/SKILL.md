@@ -80,9 +80,11 @@ up with `wiki_createUpload` + `curl -sfT <file> <uploadUrl>` and `bodyUploadId`;
 existing page, and on `conflict` re-read and redo rather than overwrite; check every fact against the recap or `transcript_text` before saving
 — drop what can't be confirmed rather than keep it.
 
-The hub page (`kind: "hub"`, one per show): a newcomer's opening (Shared page layout), an episode
-guide table (`[[recap]]` + one line each), and sections linking recurring people, topics, bits and
-question pages.
+The hub page (`kind: "hub"`, one per show), in the fixed sections of Shared page layout:
+`## Summary` (a newcomer's opening), `## Iconic moments` (the best clips across episodes),
+`## Episode guide` (a table, `[[recap]]` + one line each), then sections linking recurring
+people, topics, bits and question pages. Every page keeps its kind's fixed `##` sections; fix
+the `layout` items a save returns.
 
 ## Citations (all pages)
 
