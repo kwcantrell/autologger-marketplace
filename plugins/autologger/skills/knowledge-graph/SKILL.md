@@ -81,7 +81,19 @@ Read one representative transcript (compact, `stampEverySec: 0`) and write
   When the team has several shows, skim one transcript of each other show (or `search {query,
   kinds: ["transcript"]}` per name across the team) before deciding.
   Aliases also tag topics, events and transcript lines that mention them, so only specific names:
-  no bare first names ("Tom"), no generic words ("the show", "Producer", "the special").
+  no bare first names ("Tom" — a single name only when it is the one form said on air and nobody
+  else in the team has it: "LeeAnn", "Nadav"), no generic words ("the show", "Producer", "the
+  special"), no URLs,
+  no mishearings, and no surname another page's title contains ("Kreischer" for Bert also tags
+  every "LeeAnn Kreischer"). A mispronunciation that is itself the joke on air stays in the
+  transcript and becomes an alias, not a rule.
+- **The page list**: every shared page stage 3 will write, each with its layer: people, bits
+  and topics that come up in two or more sessions (a one-episode guest has no page; that
+  episode's recap is their page, and their name stays plain text). A team page
+  needs real content (a story, an appearance) in two or more shows; a name-check elsewhere
+  doesn't count, so a host of one show is that show's page even when other shows mention them.
+  Links reach it all the same: a `[[Title]]` on any page of the team resolves to a team page or
+  to a show page whose name only one show uses. Mark entries you could not confirm "(check)".
 - **Show rules**: misheard show/host/site/sponsor names → `shows_update {transcriptRules}`;
   names said every episode → `keyTerms`. Match the full misheard name ("Ari Shaffer → Ari
   Shaffir"), never a bare surname or short word: "Shaffer → Shaffir" also rewrote a guest called
@@ -119,7 +131,10 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 `baseRevision`, fact checks), with these additions:
 
 - create pages only for people, bits and topics in **two or more** sessions, titled per the
-  conventions file; a topic page holds what its segment pages don't (e.g. *Air Travel* gathers
+  conventions file. A writer who finds too little for a planned page drops it and reports it
+  with every page that links it; one who finds a team page's content is all in one show reports
+  that too, and the show's writer (or you, after the writers finish) writes it in that show's
+  wiki — a planned page that other pages link is never just left unwritten; a topic page holds what its segment pages don't (e.g. *Air Travel* gathers
   airline talk outside *Flight Log* and links there for the segment's stories) — never two pages
   with the same items;
 - **aliases: specific names only** — nicknames and real alternate spellings, including ones the
@@ -134,8 +149,9 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
   episode guide **once** (a table with summaries, segments and one citation per row);
 - every cited sentence has its **own tight citation** (the stretch where it is said, usually
-  under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people, bits and
-  topics it is about in that sentence, and **names its subject** ("Joe DeRosa says…", never
+  under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people and bits
+  it names in that sentence (topics only where the sentence names them; `show-wiki`, "Links read
+  as prose"), and **names its subject** ("Joe DeRosa says…", never
   "He…"); each moment once in the story and once as an index line;
 - framing only as the transcript supports it (a crew member who chimes in is not a "co-host");
 - writers work from the recaps and notes but **open `transcript_text` around every range they
@@ -146,10 +162,20 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
   show up there. They also return the page's own `tagWarnings` and `unheardLinks` (counts and
   the first 5): fix those right after the save instead of linting the whole wiki per page.
   `wiki_lint` at the end is the check that counts. To change only a page's aliases,
-  `wiki_patch {pageId, aliases}` (no body needed).
+  `wiki_patch {pageId, aliases}` (no body needed);
+- each writer also returns **recap corrections**: every recap sentence the transcript
+  contradicted while they checked a range (session, the recap's words, what is said, the range),
+  and mishearings and wrong speaker labels they saw. Writers don't edit recaps or transcripts;
+  stage 4 does.
 
 ## 4. Verify
 
+0. **Writers' findings first.** Work through the recap corrections the writers returned: open
+   each range, relabel the transcript where the content settles the speaker, and fix the recap
+   and every shared page that copied the claim (the writer may be wrong; the transcript decides).
+   Write the pages the writers handed back (single-show entities) and turn links to dropped
+   pages into plain text. On a large run give this to one agent per show group before the checks
+   below.
 1. `wiki_lint {showId}` per show and `wiki_lint {teamId}` → fix unresolved links, bad citations,
    orphans (a team page linked only from show pages is not an orphan) and `strayBrackets` (a
    nested or broken `[[link]]`) and `proseSeconds` (raw seconds written in prose: cite the
@@ -189,10 +215,13 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
    repeated jokes are not an arc, and a name said a few seconds later settles who was meant.
    Check attributions too: for each quote credited to a person ("X says …") in the recaps'
    Best moments and on person pages, open the range (`transcript_text {ranges, ends: true}`) and
-   compare the speaker label. Where label, content and comments disagree, or a name's spelling is
-   unconfirmed, the sentence must say so (`show-wiki`, Citations) — fix confident guesses either
-   way (one run credited a line to the host, another to the guest; the transcript settled
-   neither).
+   compare the words and the speaker label. Where they disagree or don't settle it, or a name's
+   spelling is unconfirmed, the sentence must say so in a reader's words (`show-wiki`,
+   Citations) — fix confident guesses either way (one run credited a line to the host, another
+   to the guest; the transcript settled neither). Then search every wiki for the tool's words on
+   pages (`wiki_list {find: "transcri"}`, `"label"`, `"heard as"`) and reword what you find.
+   Story headings: `moments_search {showId, kinds: ["citation"], minDurationSec: 180}` also lists
+   headings that cite a whole story — cut each to the story's first beat.
 7. Generic voices: per session, `transcript_find {patterns: [<crew names from the roster>],
    context: 2}` — where a name is said next to a "Producer 2"/"Speaker N" line, read it and rename
    that voice's stretch if the transcript settles who it is.

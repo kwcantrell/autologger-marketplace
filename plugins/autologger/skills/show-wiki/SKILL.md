@@ -77,7 +77,7 @@ preferred it in every episode, it made no attribution errors, and search found a
 
 <What the episode was, 3–5 sentences: who is on, the premise, the mood, why it's worth a watch.>
 
-## <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3620)
+## <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3575)
 <2–6 sentences telling it: the set-up, what happened, the line that landed (quoted), how the
 room reacted. Every specific claim cites its range.>
 
@@ -117,8 +117,9 @@ room reacted. Every specific claim cites its range.>
   left out (in a blind test readers found moments slower in the one recap that dropped it).
 - **The page is for readers only.** Notes for whoever asked for it (candidate pages, what the
   tool could not tell, "the recaps list no sponsor read", "the diarizer mixed both hosts") go in
-  your report, never in the page. Say an uncertainty in a reader's words: "the transcript does
-  not say who reads it".
+  your report, never in the page. Say an uncertainty in a reader's words ("one of the hosts
+  says…", "it isn't clear who reads it", "a name that sounds like Katie Fang"), never in the
+  tool's: no "the transcript", "label", "turn", "as transcribed" or "heard as" on a page.
 - **A solo episode still has stories.** A monologue is told the same way: titled sections for
   its main arguments or riffs, with the lines as said, then the labelled index. Don't flatten it
   into one long list of "he says".
@@ -130,10 +131,31 @@ room reacted. Every specific claim cites its range.>
   sentence both get the whole sentence as their text; a `;` starts a new claim, which then
   needs its own subject); the sentence names who and
   what (full name at its first mention in a section, then the first name or an alias the page
-  has — aliases tag too). Link the people a story is about in the sentences about them, not only
-  in its first line, so person searches find every moment.
+  has — aliases tag too), never opening on "He…" or "She…": a moment is read on its own. Link
+  the people a story is about in the sentences about them, not only in its first line, so person
+  searches find every moment.
+- **A link tags only the sentence it is in.** Write the `[[link]]` as the name inside the
+  sentence, before its citation ("[[Joey Diaz]] says no" tags Joey Diaz; "Joey Diaz says no"
+  tags nothing). Never after the full stop (`…no. [[Joey Diaz]] [cite]` attaches the name to the
+  next sentence) and never as "(see [[Joey Diaz]])".
+- **Links read as prose.** A link sits on a name the sentence would use anyway
+  (`[[Bert Kreischer|Bert]] says…`); never bend a sentence to carry one ("says of [[Religion]]",
+  "the phone of [[Bert Kreischer]]", a topic tacked on the end). People and bits are named in the
+  sentences about them, so they get their links there. A topic the sentence doesn't name stays
+  unlinked in it — the topic's own page cites the moment — or is linked on the words that mean
+  it (`[[Religion|the church]]`). One link per page per sentence: a recap with 150 links for 90
+  sentences is hard to read (a blind test marked such pages down for it).
+- **Abbreviations don't end a sentence**: "Dr. Drew", "Mr. Wonderful", "M. Night Shyamalan" and
+  "Ep. 28" keep the links before them; write them normally.
+- **Attribution first, quote last.** When a quote ends in its own `?`, `!` or `.`, write who
+  says it before the quote and put the citation right after the closing quote mark:
+  `[[Christina P]] asks "Am I losing everybody?" [00:29:50](@…)`. The other order
+  (`"Am I losing everybody?" [[Christina P]] asks [cite]`) starts a new sentence after the quote:
+  the moment's text is then only "Christina P asks", and a search for the line finds nothing.
 - **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
-  can scan times; story headings may carry the story's whole range. On a page citing several
+  can scan times. A story heading's citation is where to start watching: the story's first beat,
+  about a minute at most, never its whole span (a heading is a moment whose only text is the
+  heading, and a five-minute one turns up in every search). On a page citing several
   episodes the episode goes first (`[Ep 28, 1:12:27](…)`, `[YBT 28 · 1:12:27](…)`): a save
   corrects a label's clock to the cited start either way.
 - **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
@@ -173,9 +195,9 @@ Index lines are search results read on their own: a full sentence each, naming w
 moment per line (never several citations strung on one line with `;`), with the clock time
 visible in the label (`[00:23:05](@<sessionId>:1385-1404)`, or `[Ep 28 · 00:23:05]` on pages
 spanning episodes) — a bare `[Ep 28]` hides the time. A moment told in the story appears once in
-the index as one line. Say what the transcript doesn't settle in a few words ("the transcript
-gives this to an unlabelled voice"), not as an argument about speaker labels; flag an odd quote
-copied as transcribed ("as transcribed"). No dates or sequences the sources don't give.
+the index as one line. Say what isn't settled in a reader's words and briefly ("one of the
+hosts", "a name that sounds like…"), per Recap layout: no "the transcript", "label", "turn" or
+"as transcribed" on a page. No dates or sequences the sources don't give.
 
 ## Citations
 
@@ -194,13 +216,18 @@ tool description — read it rather than guessing.
   in `relabeledCitations` — a later `find` must use the stored label.
 - Every specific claim gets one, checked against the transcript text you read — no facts from
   memory.
-- **Say what the sources don't settle, in the sentence itself.** Credit a line to the speaker its
-  transcript label (or the words around it) gives. When the label and the content or the comments
-  disagree — viewers credit a quip to the host, but the transcript keeps it in the guest's turn —
-  don't pick one: "a 'Yeah. It's great' follows; viewers credit Tom, the transcript keeps it in
-  Kevin's turn". Write a name heard but not confirmed with its caveat ("Katie Fang, as
-  transcribed"), and state only what was said, not who it must have been ("a Cuban federal judge
-  was the last tested", not the name you inferred).
+- **Say what the sources don't settle, in the sentence itself, in a reader's words.** Credit a
+  line by what the words show first ("my wife LeeAnn" is Bert, whoever the label says), then by
+  its speaker label. Machine transcripts merge two voices into one turn: when a turn holds both
+  and the content doesn't settle who speaks, write "one of the hosts says…" or leave the name
+  out; when viewers credit a quip to someone else, "viewers credit Tom; it isn't clear who says
+  it". Never pick one confidently, and never explain it with the tool's words ("the transcript
+  keeps it in Kevin's turn", "labelled Chris", "as transcribed"). A name heard but not confirmed
+  is "a name that sounds like Katie Fang"; state only what was said, not who it must have been
+  ("a Cuban federal judge was the last tested", not the name you inferred).
+- **Nothing that isn't said.** No added detail to make a sentence read better ("his dog Bandit"
+  when only "Bandit" is said, "an open micer" for "this kid", a year, a place, who phoned whom).
+  A quote is the words as said: trim it, don't reword it or join two lines into one.
 - Fix every `badCitations` entry from the save result with `wiki_patch` straight away; after a
   clamp (`clampedCitations`), later `find` strings must use the stored end.
 
