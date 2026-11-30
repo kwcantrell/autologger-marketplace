@@ -140,10 +140,11 @@ room reacted. Every specific claim cites its range.>
   next sentence) and never as "(see [[Joey Diaz]])".
 - **Abbreviations don't end a sentence**: "Dr. Drew", "Mr. Wonderful", "M. Night Shyamalan" and
   "Ep. 28" keep the links before them; write them normally.
-- **A quote's own punctuation ends the sentence too.** After a quoted `?`, `!` or `.` the claim
-  starts again, so a link before the quote no longer tags its citation: put the attribution and
-  its links after the quote ("\"Am I losing everybody?\" [[Christina P]] asks"), or cite right
-  after the quote and carry on in a new sentence.
+- **Attribution first, quote last.** When a quote ends in its own `?`, `!` or `.`, write who
+  says it before the quote and put the citation right after the closing quote mark:
+  `[[Christina P]] asks "Am I losing everybody?" [00:29:50](@…)`. The other order
+  (`"Am I losing everybody?" [[Christina P]] asks [cite]`) starts a new sentence after the quote:
+  the moment's text is then only "Christina P asks", and a search for the line finds nothing.
 - **Clock labels.** Citations are labelled with their start, `[HH:MM:SS](@start-end)`, so a reader
   can scan times. A story heading's citation is where to start watching: the story's first beat,
   about a minute at most, never its whole span (a heading is a moment whose only text is the
