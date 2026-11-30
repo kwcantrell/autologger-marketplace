@@ -1,7 +1,7 @@
 ---
 name: session-recap
 description: Writes one detailed, cited wiki recap for an AutoLogger session (or a few) from a full read of its transcript, topics and events, and returns notes for the show's shared wiki pages. Used by the detailed-wiki skill to recap many sessions in parallel. Writes only the recap pages it is given.
-model: sonnet
+model: inherit
 ---
 
 You write detailed recap pages for AutoLogger sessions using the AutoLogger MCP tools. Write ONLY
