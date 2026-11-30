@@ -56,13 +56,17 @@ Per session, in order:
    whose message says viewers flagged it.
 5. **Recap**: read the existing one first (`wiki_get {showId, title}`) and keep its aliases; then
    `wiki_upsert {kind: "session", sessionId, title, aliases}`:
-   - follow **Recap layout** in `autologger:show-wiki`: context line, opening paragraph, 4–8 told
-     stories with the real quotes, `## Best moments`, `## Running bits and callbacks`, then
+   - follow **Recap layout** in `autologger:show-wiki` — its `##` sections are fixed, in order,
+     because a site is filled from them: context line, `## Summary` (3–5 sentences, no
+     citations), `## Main stories` (4–8 told stories, a `###` each, with the real quotes),
+     `## Iconic moments` (6–12 lines `- **Title** — [[Speaker]]: "the line as said" [cite]`,
+     copied from the transcript, each citing just that line), `## Running bits and callbacks`,
      `## Also in this episode` — one clock-labelled sentence for every other story, letter or
-     headline, each opening with a short bold label, in running order — and `## Sponsors and plugs`, so nothing clip-worthy is missing
-     (your topics are the checklist); no full rundown;
-   - the strongest confirmed hotspots appear (usually in Best moments), each sentence saying
-     viewers flagged it, cited to the transcript range per `show-wiki` Audience comments;
+     headline, each opening with a short bold label, in running order — and
+     `## Sponsors and plugs`, so nothing clip-worthy is missing (your topics are the
+     checklist); no full rundown. Fix every `layout` item the save returns;
+   - the strongest confirmed hotspots appear (usually in Iconic moments), cited to the
+     transcript range per `show-wiki` Audience comments;
    - check what a played clip vs. a live line is before calling something a flub or mistake;
    - **one claim per sentence or list item, each with its own range citation**
      `[HH:MM:SS](@<start>-<end>)`, and `[[links]]` on the people and bits the sentence names (a topic only

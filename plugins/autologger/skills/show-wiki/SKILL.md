@@ -36,7 +36,7 @@ pages), use the `detailed-wiki` skill instead.
 4. Recap page: `wiki_upsert` with `kind: "session"` and `sessionId` (returns
    `{ id, title, kind, revision, unresolvedLinks, citationCount, badCitations, clampedCitations }`
    instead of echoing the page; `wiki_patch` returns the same). For a detailed recap follow
-   Recap layout below; a quick one is the opening paragraph, Best moments and `[[links]]` to
+   Recap layout below; a quick one is Summary, Iconic moments and `[[links]]` to
    people and bits. If the session already has a recap (often a detailed one from
    `detailed-wiki`), don't replace it with a short one: add to it with `wiki_patch` and
    `baseRevision`, keeping its structure. `bodyMd` is
@@ -67,24 +67,30 @@ pages), use the `detailed-wiki` skill instead.
 
 The layout every detailed recap follows (`detailed-wiki`'s `session-recap` and
 `knowledge-graph`'s `session-document` agents point here). A recap is written for a fan who
-missed the episode, and each cited sentence is also a search moment, so it serves both. The
-episode's topics and events already chapter it minute by minute and are searchable on their own:
-don't repeat them as a full rundown. (A blind test of this layout against a rundown found readers
-preferred it in every episode, it made no attribution errors, and search found as many moments.)
+missed the episode, and each cited sentence is also a search moment, so it serves both. Its
+`##` sections are **fixed**, in this order, because a site is filled from them by heading (an
+episode page's description from Summary, its featured stories from Main stories, clips and the
+home hero from Iconic moments); other `##` sections may sit between them. Saves and `wiki_lint`
+list departures as `layout`. The episode's topics and events already chapter it minute by
+minute and are searchable on their own: don't repeat them as a full rundown.
 
 ```
 **Show:** [[Show]] · **Episode:** 884 (2026-11-05) · **Host:** [[Host]] · **Guest:** Name
 
-<What the episode was, 3–5 sentences: who is on, the premise, the mood, why it's worth a watch.>
+## Summary
+<What the episode was, 3–5 sentences for a fan deciding whether to watch: who is on, the
+premise, the mood, the story everyone will talk about. No citations.>
 
-## <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3575)
+## Main stories
+### <A story, titled specifically: "Sam Tripoli's taser fight league", not "Segment 3"> [00:59:19](@3559-3575)
 <2–6 sentences telling it: the set-up, what happened, the line that landed (quoted), how the
 room reacted. Every specific claim cites its range.>
 
-## … (4–8 stories per episode: the ones a fan would retell)
+### … (4–8 stories per episode: the ones a fan would retell)
 
-## Best moments
-- <6–12 lines, each the actual quote with who said it> [00:23:05](@1385-1404)
+## Iconic moments
+- **<Two to five word title>** — [[Speaker]]: "<the line as said, one to three sentences>" [00:23:05](@1385-1404)
+- … (6–12: the clips a fan would share)
 
 ## Running bits and callbacks
 - <recurring bits, catchphrases, callbacks to other episodes, with [[links]] and citations>
@@ -95,12 +101,23 @@ room reacted. Every specific claim cites its range.>
   played — nothing clip-worthy missing>
 
 ## Sponsors and plugs
-- [00:10:39](@639-715) <who reads which ad (codes, URLs), and what is plugged>
+- [00:10:39](@639-715) **<Brand.>** <who reads it, the code and URL as said, the offer>
 
 ← [[previous recap]] · [[next recap]] →
 ```
 
-- **The opening paragraph carries no citation** (or only one for a specific moment it quotes).
+- **Iconic moments are clips, word for word.** Each item is one line in exactly the form
+  `- **Title** — Speaker: "the line" [cite]`: a short title a fan would put on the clip, who says
+  it (a `[[link]]` when they have a page, else the name as said; "one of the hosts" when it
+  isn't clear), the words as said (copied from the transcript, trimmed with "…", at most
+  three sentences), and one citation of just that line (under ~30 s, at most 90). Quote last:
+  the citation right after the closing quote mark, so the moment's text is the whole line. No
+  paraphrase, no commentary after the quote; a back-and-forth is two items or one quote with
+  " — " between speakers. Choose for a fan: the biggest laughs, the lines viewers quote in the
+  comments (the strongest confirmed hotspots belong here), the guest's best line, the surprise.
+- **Summary is for a fan.** It says why the episode is worth watching, in plain words; the
+  stories carry the detail.
+- **Summary carries no citation** (or only one for a specific moment it quotes).
   Never cite the whole episode: such a citation is a "moment" an hour long that names every
   subject, so it turns up for every search and as each linked page's first moment.
 - **Cover the episode.** Stories and "Also in this episode" together leave out nothing a clip
@@ -125,7 +142,7 @@ room reacted. Every specific claim cites its range.>
   into one long list of "he says".
 - **Write times as citations, never as numbers in prose** ("comes back to it at 5577" means
   nothing to a reader): cite the moment, and let its label show the clock.
-- **Quote, don't paraphrase.** Best moments and the stories use the line as said ("I'm on life"),
+- **Quote, don't paraphrase.** Iconic moments and the stories use the line as said ("I'm on life"),
   not "they discuss X".
 - **Sentences are moments.** One citation per sentence, at its end (two citations in one
   sentence both get the whole sentence as their text; a `;` starts a new claim, which then
@@ -158,38 +175,47 @@ room reacted. Every specific claim cites its range.>
   heading, and a five-minute one turns up in every search). On a page citing several
   episodes the episode goes first (`[Ep 28, 1:12:27](…)`, `[YBT 28 · 1:12:27](…)`): a save
   corrects a label's clock to the cited start either way.
-- **No duplicate lists.** A moment told in a story isn't repeated in "Also"; a Best moment may
-  reappear in its story only as the quote.
-- An episode with a fixed format (letters, headlines, games) may name sections after its
-  segments; the same rules apply.
+- **No duplicate lists.** A moment told in a story isn't repeated in "Also"; an Iconic moment
+  may reappear in its story only as the quote.
+- An episode with a fixed format (letters, headlines, games) may name its `###` stories after
+  its segments; the same rules apply.
 
 ## Shared page layout
 
-Bit, topic and person pages and the hub's opening follow the same idea as recaps: tell it for a
-fan, with the real lines, then a complete, clock-labelled index for finding clips. (Blind tests on
-bits, topics, people and hub openings preferred this to synthesis bullets plus by-episode lists in
-every pair, found clips as well or better, and search found as many moments.)
+Bit, topic and person pages and the hub follow the same idea as recaps: tell it for a fan, with
+the real lines, then a complete, clock-labelled index for finding clips. (Blind tests on bits,
+topics, people and hub openings preferred this to synthesis bullets plus by-episode lists in
+every pair, found clips as well or better, and search found as many moments.) Their `##`
+sections are fixed too, in this order, so a site can fill a person's bio, a topic's
+description and its clips from them; other `##` sections may sit between them.
 
-- **Bit** (a segment, running joke, catchphrase): one or two sentences on what it is; for a
-  format bit a short **How it works** (rules, ratings, how it ends); the **story** of the bit in
-  2–4 short paragraphs (first time with the line, how it escalated, its best instances quoted,
-  what viewers call it); **Best of** (3–8 lines as said); **Every appearance** — one sentence per
-  instance, clock label first, grouped by episode, or by theme where that's how fans hunt them
-  ("every Leroy name").
-- **Topic** (a story or theme across episodes): what it is and why it keeps coming up; **the story
-  so far** in order, in the words used, with who said it (headed sections when it is long); **Key
-  moments**; **Every mention** — one sentence per moment, clock label first.
-- **Person**: who they are on the show(s), as said on air; a **profile through their best
-  stories** grouped by theme (family, career, on-air habits), quoting them; **Best lines**;
-  **Appearances** — one sentence per appearance with its clock label, ad reads and plugs grouped
-  in their own line or section rather than left as a catch-all.
-- **Hub opening** (before the episode guide): 3–6 sentences for a newcomer — what the show is,
-  who hosts, what an episode feels like, the bits and people fans love, and a quoted line or two
-  that captures it, cited. State only what the episodes show: "each episode opens with…" needs
-  every episode checked. Then **Highlights by episode**: for each episode, two to four of its
-  best moments as full sentences with clock-labelled citations (the story a fan would retell,
-  the guest's best line), so the hub is worth reading and not only a table. The episode guide
-  table and the sponsor and schedule sections stay reference-style.
+- **Person**: `## Summary` — who they are on the show(s), as said on air, 2–4 sentences (their
+  role first: host, co-host, producer, guest; this becomes their bio); `## Stories` — a profile
+  through their best stories, a `###` per theme (family, career, on-air habits), quoting them;
+  `## Iconic moments`; `## Appearances` — one sentence per appearance with its clock label, ad
+  reads and plugs grouped in their own line rather than left as a catch-all.
+- **Bit** (a segment, running joke, catchphrase): `## Summary` — one or two sentences on what it
+  is (this becomes its description); for a format bit `## How it works` (rules, ratings, how it
+  ends); `## The story` — 2–4 short paragraphs (first time with the line, how it escalated, its
+  best instances quoted, what viewers call it); `## Iconic moments`; `## Appearances` — one
+  sentence per instance, clock label first, grouped by episode, or by theme where that's how fans
+  hunt them ("every Leroy name").
+- **Topic** (a story or theme across episodes): `## Summary` — what it is and why it keeps
+  coming up; `## The story` — the story so far in order, in the words used, with who said it
+  (`###` sections when it is long); `## Iconic moments`; `## Appearances` — one sentence per
+  moment, clock label first.
+- **Hub**: `## Summary` — 3–6 sentences for a newcomer: what the show is, who hosts, what an
+  episode feels like, the bits and people fans love (this becomes the show's description; at
+  most one citation). State only what the episodes show: "each episode opens with…" needs every
+  episode checked. `## Iconic moments` — the 8–12 best clips across its episodes (the episode
+  first in each label), so the hub is worth reading and not only a table. `## Episode guide` —
+  the table, one citation per row. Then reference sections as needed (people, running bits and
+  topics, sponsors, schedule).
+
+**Iconic moments** on every page are in the recap form, one line each:
+`- **Title** — Speaker: "the line as said" [Ep 28 · 00:23:05](@<sessionId>:1385-1404)` — the
+clips a fan would share about this person, bit or topic, copied from the transcript, never two
+pages' lists the same.
 
 Index lines are search results read on their own: a full sentence each, naming who and what, one
 moment per line (never several citations strung on one line with `;`), with the clock time

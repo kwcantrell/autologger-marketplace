@@ -140,14 +140,16 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 - **aliases: specific names only** — nicknames and real alternate spellings, including ones the
   transcript itself uses ("Skank Fest"). No generic words ("the show", "Producer"), no bare first
   names, no URLs or handles, no mishearings (those belong in show rules);
-- **layout: `show-wiki` Shared page layout** — the story told with the real lines first (a bit's
-  story and How it works, a topic's story so far, a person's profile through their stories, the
-  hub's newcomer opening), then Best of / Key moments / Best lines, then the complete,
-  clock-labelled index (Every appearance / Every mention / Appearances). Team pages group the
-  story and the index **by show** where it differs between shows. The hub has highlights by
-  episode after its opening, and keeps format,
-  schedule, sponsors and contact details said on air, segment debuts and dating clues, and the
-  episode guide **once** (a table with summaries, segments and one citation per row);
+- **layout: `show-wiki` Shared page layout** — fixed `##` sections a site extracts by heading:
+  `## Summary` (a person's bio, a bit's or topic's description, the hub's newcomer opening),
+  the story told with the real lines (a person's `## Stories`, a bit's `## How it works` and
+  `## The story`, a topic's `## The story`), `## Iconic moments` (one verbatim line each,
+  `- **Title** — Speaker: "the line" [cite]`), then the complete, clock-labelled
+  `## Appearances`. Team pages group the story and the index **by show** (`###`) where it
+  differs between shows. The hub is `## Summary`, `## Iconic moments` (the best clips across
+  its episodes), `## Episode guide` **once** (a table with summaries, segments and one citation
+  per row), then format, schedule, sponsors and contact details said on air, segment debuts and
+  dating clues. Fix every `layout` item a save returns;
 - every cited sentence has its **own tight citation** (the stretch where it is said, usually
   under ~2 minutes; often a setup and a punchline range), `[[links]]` the other people and bits
   it names in that sentence (topics only where the sentence names them; `show-wiki`, "Links read
@@ -214,7 +216,7 @@ Follow `detailed-wiki` sections 2–3 (planning, disjoint writers, reading befor
 6. Overreach: reread each story and opening statement against its citations — a thread is not a cause,
    repeated jokes are not an arc, and a name said a few seconds later settles who was meant.
    Check attributions too: for each quote credited to a person ("X says …") in the recaps'
-   Best moments and on person pages, open the range (`transcript_text {ranges, ends: true}`) and
+   Iconic moments and on person pages, open the range (`transcript_text {ranges, ends: true}`) and
    compare the words and the speaker label. Where they disagree or don't settle it, or a name's
    spelling is unconfirmed, the sentence must say so in a reader's words (`show-wiki`,
    Citations) — fix confident guesses either way (one run credited a line to the host, another
