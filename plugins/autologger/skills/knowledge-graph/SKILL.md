@@ -81,11 +81,15 @@ Read one representative transcript (compact, `stampEverySec: 0`) and write
   When the team has several shows, skim one transcript of each other show (or `search {query,
   kinds: ["transcript"]}` per name across the team) before deciding.
   Aliases also tag topics, events and transcript lines that mention them, so only specific names:
-  no bare first names ("Tom"), no generic words ("the show", "Producer", "the special"), no URLs,
+  no bare first names ("Tom" — a single name only when it is the one form said on air and nobody
+  else in the team has it: "LeeAnn", "Nadav"), no generic words ("the show", "Producer", "the
+  special"), no URLs,
   no mishearings, and no surname another page's title contains ("Kreischer" for Bert also tags
   every "LeeAnn Kreischer"). A mispronunciation that is itself the joke on air stays in the
   transcript and becomes an alias, not a rule.
-- **The page list**: every shared page stage 3 will write, each with its layer. A team page
+- **The page list**: every shared page stage 3 will write, each with its layer: people, bits
+  and topics that come up in two or more sessions (a one-episode guest has no page; that
+  episode's recap is their page, and their name stays plain text). A team page
   needs real content (a story, an appearance) in two or more shows; a name-check elsewhere
   doesn't count, so a host of one show is that show's page even when other shows mention them.
   Links reach it all the same: a `[[Title]]` on any page of the team resolves to a team page or

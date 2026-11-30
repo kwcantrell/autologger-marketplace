@@ -45,7 +45,8 @@ Per session, in order:
    **Never rename a whole "Speaker N" to a crew member or guest on a guess**: diarization mixes
    short interjections of several people under one number. Rename the lines the content settles
    and leave the rest generic. Then check the split: `transcript_find {sessionId, patterns:
-   ["a"], countOnly: true}` gives lines per speaker (`bySpeaker`) — a producer or crew label on
+   ["a"], countOnly: true}` gives a rough count of lines per speaker (`bySpeaker`: the lines
+   holding that letter, so near all but one-word ones) — a producer or crew label on
    more than a few dozen lines, or one host with far fewer lines than the other, means a label is
    wrong (one run put 130 lines under a producer; 114 were the hosts).
 3. **Topics** (`topics_replace`): 10–25 per hour, specific titles, a one-line summary naming the

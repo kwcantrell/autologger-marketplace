@@ -138,6 +138,8 @@ room reacted. Every specific claim cites its range.>
   sentence, before its citation ("[[Joey Diaz]] says no" tags Joey Diaz; "Joey Diaz says no"
   tags nothing). Never after the full stop (`…no. [[Joey Diaz]] [cite]` attaches the name to the
   next sentence) and never as "(see [[Joey Diaz]])".
+- **Abbreviations don't end a sentence**: "Dr. Drew", "Mr. Wonderful", "M. Night Shyamalan" and
+  "Ep. 28" keep the links before them; write them normally.
 - **A quote's own punctuation ends the sentence too.** After a quoted `?`, `!` or `.` the claim
   starts again, so a link before the quote no longer tags its citation: put the attribution and
   its links after the quote ("\"Am I losing everybody?\" [[Christina P]] asks"), or cite right
