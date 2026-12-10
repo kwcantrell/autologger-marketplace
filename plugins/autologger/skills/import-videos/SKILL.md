@@ -147,7 +147,7 @@ blindly). A failed `youtube_import` job carries the video's `sourceUrl`: to retr
 failure (network, throttling), call `media_importYoutube` with that `sourceUrl` and the job's
 `sessionId`. A sign-in error here means the team's YouTube sign-in stopped working: redo step 2, then retry. Without a Deepgram key (or with `transcribe: false`) the audio imports but is never transcribed. The transcribe job's
 `progress` ends with key-term hit counts ("key terms: Tom Segura ×41, …") — a term showing up
-where it shouldn't is a sign of key-term bleed. A failed `transcribe` job for one recording: `media_retranscribe` with its `segmentId` (without it every recording is redone and manual edits are lost). Failures that can't be fixed (private or deleted videos): `jobs_dismiss` them, and pass `hideDismissed: true` to later `jobs_list` calls.
+where it shouldn't is a sign of key-term bleed. A failed `transcribe` job for one recording: `media_retranscribe` with its `segmentId` (without it every recording is redone; manual edits are kept and re-anchored). Failures that can't be fixed (private or deleted videos): `jobs_dismiss` them, and pass `hideDismissed: true` to later `jobs_list` calls.
 
 ## 5. Annotate (if asked)
 

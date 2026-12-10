@@ -22,14 +22,14 @@ Per session, in order:
 
 1. **Read once**: `sessions_get`, then the whole transcript with `transcript_text {format:
    "compact", stampEverySec: 0}` in ~30-minute pages. Each `@<sec>` / `[@<sec>]` stamp is also
-   the segment's ref for the edit tools (`segmentId: "@183.4"` with `sessionId`). Don't read it
+   a place for `transcript_edit` (`at: "@183.4"`: the turn speaking then). Don't read it
    again; use `transcript_find` and `transcript_text {ranges}` for targeted checks. No segments?
    The text says why: write nothing for that session and report it. Audience signal in the same
    pass: `comments_list {sessionId, groupBy: "hotspot", limit: 15}` and `{sessionId, replies:
    false, limit: 40}` (empty without YouTube comments).
 2. **Clean** per `transcript-cleanup`, speakers per the roster. Then name every generic voice
    ("Producer 2", "Speaker 3") the content identifies — addressed by name, naming themselves, or
-   named a few seconds later — with `transcript_renameSpeaker {fromSec, toSec}` for that stretch.
+   named a few seconds later — with `transcript_edit {edits: [{fromSec, toSec, speaker}]}` for that stretch.
    Never rename a whole "Speaker N" on a guess: diarization mixes several people's interjections
    under one number. Check the split with `transcript_find {sessionId, patterns: ["a"],
    countOnly: true}` (`bySpeaker`): a crew label on more than a few dozen lines, or one host with
