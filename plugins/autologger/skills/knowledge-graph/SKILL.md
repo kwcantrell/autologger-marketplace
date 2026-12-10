@@ -63,6 +63,8 @@ and write `<notes>/conventions.md`, which every agent receives:
   names said every episode → `keyTerms`. Match the full misheard name, never a bare surname or
   short word; dry-run every rule (`transcript_replace {rules, dryRun: true}` on each session)
   and read the samples, then apply saved rules with `transcript_replace` without `rules`.
+  Corrections are kept when a session is transcribed again; a fix that recurs across sessions
+  goes to the show with `transcript_promote {sessionId, rules?, keyTerms?}` (undoable).
 - **Event buttons** (`categories_save`, keeping existing ones); for talk shows Segment, Story,
   Funny moment, Quote, Clip played, Ad read, Plug, Callback, Note.
 - **Recap titles and order**: the title pattern (reuse the existing one) and, when titles and
@@ -94,7 +96,7 @@ list, its pages, and these rules:
 - work from the recaps and notes, but open the transcript around every range cited
   (`transcript_text {ranges: [...], contextSec: 15, ends: true, format: "compact"}`, up to 20
   per call) to tighten it to the item and check names and numbers — note ranges are often
-  segment-wide;
+  turn-wide;
 - read before writing and pass `baseRevision`; on `conflict` re-read and redo. Small edits with
   `wiki_patch`; long bodies via `wiki_createUpload` + `curl -sfT <file> <uploadUrl>` and
   `bodyUploadId`;
