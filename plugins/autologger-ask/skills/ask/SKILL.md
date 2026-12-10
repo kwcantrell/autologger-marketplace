@@ -38,7 +38,7 @@ ask which one. Note `showId`.
 2. `topics_list` for sessions with hits — a topic's `startSec`/`durationSec` often bounds the whole
    discussion; topic summaries also catch paraphrases text search misses.
 3. For each promising hit read context with `transcript_text` (`fromSec = atSec - 90`,
-   `toSec = atSec + 180`, `format: "compact"`, `stampEverySec: 0` for a stamp at every segment), and set the range precisely:
+   `toSec = atSec + 180`, `format: "compact"`, `stampEverySec: 0` for a stamp at every turn and sentence), and set the range precisely:
    - start at the first line of the relevant exchange (the question or set-up), end where the
      conversation moves on; add ~2 s padding at both ends;
    - merge ranges in the same session less than ~30 s apart;

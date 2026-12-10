@@ -22,10 +22,10 @@ fact, from the transcript.
    operator already logged (same category within ~10 s). `atSec` is seconds on the transcript's
    scale.
 3. Read `transcript_text` once with `{format: "compact", stampEverySec: 0}` (page long sessions
-   with ~25-minute `fromSec`/`toSec` windows) — every segment start has a `[@seconds]` stamp, so
-   no second pass in lines format. No segments? The text says why (the `transcript_text` description lists each case and what to do); an empty transcript with status `done` is final: skip the session. Pick the moments.
+   with ~25-minute `fromSec`/`toSec` windows) — every turn and sentence start has a `[@seconds]` stamp, so
+   no second pass in lines format. No turns? The text says why (the `transcript_text` description lists each case and what to do); an empty transcript with status `done` is final: skip the session. Pick the moments.
    Be selective: an editor wants the moments that matter, not every chuckle.
-4. Log them in one call with `events_createMany`, each with `atSec` taken from the segment's
+4. Log them in one call with `events_createMany`, each with `atSec` taken from the nearest
    `[@seconds]` stamp and a short `message` quoting or describing the moment. It returns
    `{ ids, freeLabels }`: any `freeLabels` entry is a name that matched no button — fix a typo
    with `events_updateMany`, or mention the free label if it was intended. To correct events
